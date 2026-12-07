@@ -99,8 +99,8 @@ export const UI_DICT: Record<string, BiText> = {
   'home.kicker': { uk: 'Незалежна перекладацька спілка', en: 'Independent localization collective' },
   'home.h1': { uk: 'Українські локалізації відеоігор', en: 'Ukrainian video game localizations' },
   'home.lead': {
-    uk: 'Перекладаємо улюблені ігри у вільний час. Вже вийшла повна локалізація Cassette Beasts, а Persona 3 Reload і Catherine Classic перебувають у роботі.',
-    en: 'Bringing your games to Ukrainian players with care and precision: narrative translation, Cyrillic typography, UI textures, and seamless technical integration.',
+    uk: 'Українська перекладацька банда, яка вчить улюблені ігри говорити живою українською.',
+    en: 'A fan-driven Ukrainian localization crew teaching our favorite games to speak natural Ukrainian.',
   },
   'home.ctaPrimary': { uk: 'Обрати гру', en: 'Browse games' },
   'home.ctaSecondary': { uk: 'Підтримати спілку', en: 'Partner with us' },

@@ -47,19 +47,24 @@ const returnUrl = new URL(`${base}/report/?sent=1`, Astro.site).toString();
                 <label for="report-game" class="form-label" data-i18n="report.labelGame">
                   {tUk('report.labelGame')}
                 </label>
-                <select id="report-game" name="game" class="form-control" required>
-                  <option value="" data-i18n="report.chooseGame">{tUk('report.chooseGame')}</option>
-                  {
-                    PROJECTS.map((project) => (
-                      <option value={project.title} data-slug={project.slug}>
-                        {project.title}
-                      </option>
-                    ))
-                  }
-                  <option value="Other" data-slug="other" data-i18n="report.otherGame">
-                    {tUk('report.otherGame')}
-                  </option>
-                </select>
+                <div class="select-wrap">
+                  <select id="report-game" name="game" class="form-control form-select" data-empty="true" required>
+                    <option value="" data-i18n="report.chooseGame">{tUk('report.chooseGame')}</option>
+                    {
+                      PROJECTS.map((project) => (
+                        <option value={project.title} data-slug={project.slug}>
+                          {project.title}
+                        </option>
+                      ))
+                    }
+                    <option value="Other" data-slug="other" data-i18n="report.otherGame">
+                      {tUk('report.otherGame')}
+                    </option>
+                  </select>
+                  <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </div>
                 <p class="field-error" id="err-game" role="alert"></p>
               </div>
 
@@ -84,20 +89,25 @@ const returnUrl = new URL(`${base}/report/?sent=1`, Astro.site).toString();
               <label for="report-type" class="form-label" data-i18n="report.labelType">
                 {tUk('report.labelType')}
               </label>
-              <select id="report-type" name="issue_type" class="form-control" required>
-                <option value="" data-i18n="report.chooseType">{tUk('report.chooseType')}</option>
-                {
-                  ISSUE_TYPES.map((item, idx) => (
-                    <option
-                      value={item.value}
-                      data-is-custom={item.value === 'Своє' ? 'true' : undefined}
-                      data-i18n={`issueType.${idx}`}
-                    >
-                      {item.label}
-                    </option>
-                  ))
-                }
-              </select>
+              <div class="select-wrap">
+                <select id="report-type" name="issue_type" class="form-control form-select" data-empty="true" required>
+                  <option value="" data-i18n="report.chooseType">{tUk('report.chooseType')}</option>
+                  {
+                    ISSUE_TYPES.map((item, idx) => (
+                      <option
+                        value={item.value}
+                        data-is-custom={item.value === 'Своє' ? 'true' : undefined}
+                        data-i18n={`issueType.${idx}`}
+                      >
+                        {item.label}
+                      </option>
+                    ))
+                  }
+                </select>
+                <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
               <p class="field-error" id="err-type" role="alert"></p>
             </div>
 
@@ -273,6 +283,15 @@ const returnUrl = new URL(`${base}/report/?sent=1`, Astro.site).toString();
       sentBanner.removeAttribute('hidden');
     }
 
+    function syncSelectEmpty(sel) {
+      if (!sel) return;
+      if (sel.value) {
+        sel.removeAttribute('data-empty');
+      } else {
+        sel.setAttribute('data-empty', 'true');
+      }
+    }
+
     var requestedGame = getQueryParam('game');
     if (requestedGame && gameSelect) {
       var options = gameSelect.options;
@@ -282,6 +301,13 @@ const returnUrl = new URL(`${base}/report/?sent=1`, Astro.site).toString();
           break;
         }
       }
+    }
+
+    if (gameSelect) {
+      syncSelectEmpty(gameSelect);
+      gameSelect.addEventListener('change', function () {
+        syncSelectEmpty(gameSelect);
+      });
     }
 
     function setFieldError(field, errId, msg) {
@@ -318,8 +344,38 @@ const returnUrl = new URL(`${base}/report/?sent=1`, Astro.site).toString();
     }
 
     if (typeSelect) {
-      typeSelect.addEventListener('change', syncCustomType);
+      typeSelect.addEventListener('change', function () {
+        syncSelectEmpty(typeSelect);
+        syncCustomType();
+      });
+      syncSelectEmpty(typeSelect);
       syncCustomType();
+    }
+
+    var supportsOpenPseudo =
+      typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('selector(:open)');
+
+    if (!supportsOpenPseudo) {
+      [gameSelect, typeSelect].forEach(function (sel) {
+        if (!sel || !sel.parentElement) return;
+        var wrap = sel.parentElement;
+        sel.addEventListener('mousedown', function () {
+          wrap.classList.toggle('is-open');
+        });
+        sel.addEventListener('keydown', function (e) {
+          if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            wrap.classList.add('is-open');
+          } else if (e.key === 'Escape') {
+            wrap.classList.remove('is-open');
+          }
+        });
+        sel.addEventListener('change', function () {
+          wrap.classList.remove('is-open');
+        });
+        sel.addEventListener('blur', function () {
+          wrap.classList.remove('is-open');
+        });
+      });
     }
 
     function formatBytes(bytes) {
@@ -565,10 +621,103 @@ const returnUrl = new URL(`${base}/report/?sent=1`, Astro.site).toString();
     font-size: clamp(0.8125rem, 1.05vw, 0.9375rem);
   }
 
-  .form-control:focus {
+  .form-control:focus,
+  .form-control:focus-visible {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(253, 128, 46, 0.18);
+    box-shadow: 0 0 0 3px rgba(253, 128, 46, 0.22);
+  }
+
+  .select-wrap {
+    position: relative;
+  }
+
+  .form-select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 42px;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .form-select[data-empty='true'] {
+    color: var(--text-muted);
+  }
+
+  .form-select option {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  .select-chevron {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: color var(--transition), transform 180ms var(--ease);
+  }
+
+  .select-wrap:focus-within .select-chevron {
+    color: var(--accent-ink);
+  }
+
+  .form-select:open + .select-chevron,
+  .select-wrap.is-open .select-chevron {
+    transform: translateY(-50%) rotate(180deg);
+    color: var(--accent-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .select-chevron {
+      transition: none;
+    }
+  }
+
+  :global(html[data-reduced-motion='true']) .select-chevron {
+    transition: none;
+  }
+
+  /* Progressive enhancement: style the dropdown popup in Chromium browsers */
+  @supports (appearance: base-select) {
+    .form-select,
+    .form-select::picker(select) {
+      appearance: base-select;
+    }
+
+    .form-select::picker-icon {
+      display: none;
+    }
+
+    .form-select::picker(select) {
+      margin-top: 6px;
+      padding: 6px;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+    }
+
+    .form-select option {
+      padding: 9px 12px;
+      border-radius: 4px;
+      color: var(--text-primary);
+      background-color: transparent;
+    }
+
+    .form-select option:hover,
+    .form-select option:focus {
+      background-color: var(--accent-tint);
+      color: var(--text-primary);
+    }
+
+    .form-select option:checked {
+      background-color: var(--bg-alt);
+      font-weight: 600;
+    }
   }
 
   .form-control[aria-invalid='true'] {

@@ -25,5 +25,12 @@
       "label": "Catherine Classic",
       "tags": ["#catherineclassic", "#catherine"]
     }
+  },
+  "_general": {
+    "telegram": {
+      "label": "Новини спілки",
+      "homeOnly": true,
+      "tags": ["#news", "#новини"]
+    }
   }
 }

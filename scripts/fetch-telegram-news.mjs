@@ -181,22 +181,23 @@ async function main() {
   const syncRaw = await fs.readFile(SYNC_CONFIG_PATH, 'utf-8');
   const syncConfig = JSON.parse(syncRaw);
 
-  const tagToProject = new Map();
+  const tagToTarget = new Map();
   for (const [slug, cfg] of Object.entries(syncConfig)) {
     const tg = cfg?.telegram;
     if (!tg || !Array.isArray(tg.tags)) continue;
     for (const rawTag of tg.tags) {
       const normalized = String(rawTag).trim().toLowerCase();
       if (normalized) {
-        tagToProject.set(normalized, {
-          slug,
+        tagToTarget.set(normalized, {
+          slug: tg.homeOnly ? null : slug,
           label: tg.label || slug,
+          homeOnly: Boolean(tg.homeOnly),
         });
       }
     }
   }
 
-  if (tagToProject.size === 0) {
+  if (tagToTarget.size === 0) {
     console.log('Telegram sync skipped (no telegram tags configured in project-sync.json).');
     return;
   }
@@ -223,18 +224,25 @@ async function main() {
         seenIds.add(post.id);
 
         const matchedProjects = new Map();
+        let generalLabel = null;
         for (const tag of post.hashtags) {
-          const hit = tagToProject.get(tag);
-          if (hit) {
+          const hit = tagToTarget.get(tag);
+          if (!hit) continue;
+          if (hit.homeOnly || !hit.slug) {
+            generalLabel = generalLabel || hit.label;
+          } else {
             matchedProjects.set(hit.slug, hit.label);
           }
         }
 
-        if (matchedProjects.size > 0) {
+        if (matchedProjects.size > 0 || generalLabel) {
           matchedPosts.push({
             ...post,
             projectSlugs: Array.from(matchedProjects.keys()),
-            tags: Array.from(matchedProjects.values()),
+            tags:
+              matchedProjects.size > 0
+                ? Array.from(matchedProjects.values())
+                : [generalLabel],
           });
         }
       }

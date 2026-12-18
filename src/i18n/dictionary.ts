@@ -87,6 +87,14 @@ export const UI_DICT: Record<string, BiText> = {
   'footer.colSections': { uk: 'Розділи', en: 'Sections' },
   'footer.colGames': { uk: 'Ігри', en: 'Games' },
   'footer.colCommunity': { uk: 'Спільнота', en: 'Community' },
+  'footer.analyticsPrefix': {
+    uk: 'Базова анонімна статистика відвідувань збирається через',
+    en: 'Basic anonymous visit analytics is collected via',
+  },
+  'footer.analyticsSuffix': {
+    uk: 'без cookies та персональних даних.',
+    en: 'without cookies or personal data.',
+  },
   'footer.motionOn': { uk: 'Анімації: Увімк.', en: 'Animations: On' },
   'footer.motionOff': { uk: 'Анімації: Вимк.', en: 'Animations: Off' },
   'footer.motionAriaOn': { uk: 'Вимкнути анімації (зменшити рух)', en: 'Disable animations (reduce motion)' },

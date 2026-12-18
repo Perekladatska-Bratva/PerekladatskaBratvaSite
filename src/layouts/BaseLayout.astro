@@ -130,6 +130,14 @@ const i18nAssetVersion = Date.now().toString(36);
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="canonical" href={canonicalUrl} />
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+    <script
+      is:inline
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="7ecf5d01-3658-4a79-a900-0dbae2796f6f"
+      data-domains="perekladatska-bratva.github.io"
+      data-do-not-track="true"
+    ></script>
   </head>
   <body
     data-title-key={titleKey}
@@ -197,6 +205,21 @@ const i18nAssetVersion = Date.now().toString(36);
             }
           </ul>
         </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p class="footer-analytics">
+          <span data-i18n="footer.analyticsPrefix">{tUk('footer.analyticsPrefix')}</span>{' '}
+          <a
+            href="https://umami.is"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-analytics-link"
+          >
+            Umami Cloud
+          </a>{' '}
+          <span data-i18n="footer.analyticsSuffix">{tUk('footer.analyticsSuffix')}</span>
+        </p>
       </div>
     </footer>
 

@@ -106,16 +106,38 @@
     );
   }
 
-  function buildScrambleFrame(target, progress) {
-    var len = target.length;
-    var revealCount = Math.floor(Math.max(0, (progress - 0.25) / 0.75) * len);
-    var out = '';
+  function makeThresholds(len) {
+    var arr = new Array(len);
     for (var i = 0; i < len; i++) {
-      var ch = target.charAt(i);
-      if (ch === ' ' || ch === '\n' || ch === '\t' || ch === '.' || ch === ',' || ch === ':' || ch === '-' || ch === '(' || ch === ')') {
+      arr[i] = 0.22 + Math.random() * 0.72;
+    }
+    return arr;
+  }
+
+  function buildScrambleFrame(item, progress) {
+    var fromLen = item.from.length;
+    var toText = item.text;
+    var toLen = toText.length;
+    var curLen = Math.max(1, Math.round(fromLen + (toLen - fromLen) * Math.min(1, progress * 1.35)));
+    var out = '';
+
+    for (var i = 0; i < curLen; i++) {
+      var targetCh = i < toLen ? toText.charAt(i) : '';
+      var ch = targetCh || item.from.charAt(i) || '0';
+      if (
+        ch === ' ' ||
+        ch === '\n' ||
+        ch === '\t' ||
+        ch === '.' ||
+        ch === ',' ||
+        ch === ':' ||
+        ch === '-' ||
+        ch === '(' ||
+        ch === ')'
+      ) {
         out += ch;
-      } else if (i < revealCount) {
-        out += ch;
+      } else if (i < toLen && progress >= item.thresholds[i]) {
+        out += targetCh;
       } else {
         out += Math.random() < 0.5 ? '0' : '1';
       }
@@ -123,7 +145,7 @@
     return out;
   }
 
-  function runBinaryDecode(targets) {
+  function runBinaryDecode(targets, duration) {
     if (activeAnimFrame) {
       window.cancelAnimationFrame(activeAnimFrame);
       activeAnimFrame = 0;
@@ -131,14 +153,18 @@
 
     if (targets.length === 0) return;
 
-    var duration = 340;
+    var totalMs = duration || 560;
     var startTime = performance.now();
 
+    for (var tIdx = 0; tIdx < targets.length; tIdx++) {
+      targets[tIdx].thresholds = makeThresholds(targets[tIdx].text.length);
+    }
+
     function step(now) {
-      var progress = Math.min(1, (now - startTime) / duration);
+      var progress = Math.min(1, (now - startTime) / totalMs);
       for (var i = 0; i < targets.length; i++) {
         var item = targets[i];
-        item.el.textContent = progress >= 1 ? item.text : buildScrambleFrame(item.text, progress);
+        item.el.textContent = progress >= 1 ? item.text : buildScrambleFrame(item, progress);
       }
       if (progress < 1) {
         activeAnimFrame = window.requestAnimationFrame(step);
@@ -148,6 +174,22 @@
     }
 
     activeAnimFrame = window.requestAnimationFrame(step);
+  }
+
+  function scrambleVisibleText(duration) {
+    if (isMotionReduced()) return;
+    var nodes = document.querySelectorAll('[data-i18n], [data-i18n-list]');
+    var targets = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.tagName === 'OPTION' || el.id === 'lang-switch') continue;
+      var txt = el.textContent || '';
+      if (!txt || txt.length > 600 || !isElementInViewport(el)) continue;
+      targets.push({ el: el, from: txt, text: txt });
+    }
+    if (targets.length > 0) {
+      runBinaryDecode(targets, duration || 360);
+    }
   }
 
   function applyLang(lang, persist, animate) {
@@ -176,11 +218,11 @@
         shouldAnimate &&
         el.tagName !== 'OPTION' &&
         el.id !== 'lang-switch' &&
-        nextText.length <= 240 &&
+        nextText.length <= 600 &&
         el.textContent !== nextText &&
         isElementInViewport(el)
       ) {
-        animTargets.push({ el: el, text: nextText });
+        animTargets.push({ el: el, from: el.textContent || '', text: nextText });
       } else {
         el.textContent = nextText;
       }
@@ -202,11 +244,11 @@
 
       if (
         shouldAnimate &&
-        nextListText.length <= 180 &&
+        nextListText.length <= 300 &&
         listEl.textContent !== nextListText &&
         isElementInViewport(listEl)
       ) {
-        animTargets.push({ el: listEl, text: nextListText });
+        animTargets.push({ el: listEl, from: listEl.textContent || '', text: nextListText });
       } else {
         listEl.textContent = nextListText;
       }
@@ -285,6 +327,7 @@
     toggleLang: function () {
       applyLang(currentLang === 'en' ? 'uk' : 'en', true, true);
     },
+    scrambleVisible: scrambleVisibleText,
   };
 
   var switchBtn = document.getElementById('lang-switch');

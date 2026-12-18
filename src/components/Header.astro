@@ -224,11 +224,35 @@ const isSupport = normalized.startsWith(supportPath);
       }
     }
 
+    var glitchTimer = 0;
+
+    function triggerThemeGlitch() {
+      var reduced =
+        document.documentElement.getAttribute('data-reduced-motion') === 'true' ||
+        (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (reduced) return;
+
+      document.documentElement.classList.remove('is-theme-glitch');
+      void document.documentElement.offsetWidth;
+      document.documentElement.classList.add('is-theme-glitch');
+
+      if (window.pbI18n && typeof window.pbI18n.scrambleVisible === 'function') {
+        window.pbI18n.scrambleVisible(360);
+      }
+
+      if (glitchTimer) window.clearTimeout(glitchTimer);
+      glitchTimer = window.setTimeout(function () {
+        document.documentElement.classList.remove('is-theme-glitch');
+        glitchTimer = 0;
+      }, 380);
+    }
+
     if (themeBtn) {
       applyTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
       themeBtn.addEventListener('click', function () {
         var current = document.documentElement.getAttribute('data-theme') || 'light';
         applyTheme(current === 'dark' ? 'light' : 'dark', true);
+        triggerThemeGlitch();
       });
       window.addEventListener('pb:langchange', syncThemeLabels);
     }

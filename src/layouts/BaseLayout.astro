@@ -39,6 +39,7 @@ const resolvedOgImage = ogImage ?? new URL(`${base}/images/og-banner.png`, Astro
 const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 const scopedThemeCss = buildScopedThemeCss(accentColor);
 const clientTablesJson = JSON.stringify(buildClientTables());
+const i18nAssetVersion = Date.now().toString(36);
 ---
 
 <!doctype html>
@@ -200,6 +201,6 @@ const clientTablesJson = JSON.stringify(buildClientTables());
     </footer>
 
     <script id="pb-i18n-data" type="application/json" set:html={clientTablesJson} />
-    <script is:inline src={`${base}/scripts/i18n.js`}></script>
+    <script is:inline src={`${base}/scripts/i18n.js?v=${i18nAssetVersion}`}></script>
   </body>
 </html>

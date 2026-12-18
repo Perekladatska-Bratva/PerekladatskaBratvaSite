@@ -876,6 +876,59 @@ html[data-theme='dark'] .card-link:hover {
   color: var(--accent-ink);
 }
 
+/* Theme Switch CRT / Glitch Pulse */
+@keyframes pb-theme-glitch-overlay {
+  0% {
+    opacity: 0.72;
+    transform: translateY(0);
+  }
+  28% {
+    opacity: 0.42;
+    transform: translateY(-2px);
+  }
+  58% {
+    opacity: 0.56;
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pb-theme-glitch-body {
+  0% {
+    filter: contrast(1.22) saturate(0.75);
+  }
+  45% {
+    filter: contrast(1.12) saturate(1.15);
+  }
+  100% {
+    filter: none;
+  }
+}
+
+html.is-theme-glitch body {
+  animation: pb-theme-glitch-body 360ms steps(3, end);
+}
+
+html.is-theme-glitch::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
+      rgba(0, 0, 0, 0.14) 1px,
+      rgba(0, 0, 0, 0.14) 3px
+    );
+  animation: pb-theme-glitch-overlay 360ms steps(4, end) forwards;
+}
+
 /* Subtle Hero Load Entrance */
 @keyframes hero-enter-up {
   from {

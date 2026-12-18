@@ -4,7 +4,7 @@ import StatusBadge from '../components/StatusBadge.astro';
 import { formatRole, sortRoles, type TeamMember } from '../data/team';
 import {
   PROJECTS,
-  getSteamHeaderUrl,
+  getProjectCoverUrl,
   getMemberAggregatedRoles,
 } from '../data/projects';
 import { tUk } from '../i18n/dictionary';
@@ -172,7 +172,7 @@ const skills = member.skills ?? [];
                 <a href={`${base}/projects/${project.slug}/`} class="card card-link member-project-card">
                   <div class="ratio-header member-project-media">
                     <img
-                      src={getSteamHeaderUrl(project.steamAppId)}
+                      src={getProjectCoverUrl(project, base)}
                       alt={project.title}
                       width="460"
                       height="215"

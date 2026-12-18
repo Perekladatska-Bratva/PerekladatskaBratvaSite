@@ -58,6 +58,8 @@ export interface Project {
   startDate: string;
   releaseDate?: string;
   steamAppId: number;
+  /** Локальний кастомний банер у public/ (замінює стандартну обкладинку Steam) */
+  coverImage?: string;
   dateLabel: string;
   dateValue: string;
   genre: string;
@@ -109,6 +111,14 @@ export function getSteamHeaderUrl(appId: number): string {
   return `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`;
 }
 
+export function getProjectCoverUrl(project: Project, base = ''): string {
+  if (project.coverImage) {
+    const cleanBase = base.replace(/\/$/, '');
+    return `${cleanBase}${project.coverImage}`;
+  }
+  return getSteamHeaderUrl(project.steamAppId);
+}
+
 export function getProjectProgress(project: Project): ProjectProgress {
   const fetched = crowdinData[project.slug];
   if (fetched) {
@@ -151,6 +161,7 @@ export const PROJECTS: Project[] = [
     startDate: '01.12.2025',
     releaseDate: '07.08.2026',
     steamAppId: 1321440,
+    coverImage: '/images/covers/cassette-beasts.jpg',
     dateLabel: 'Дата релізу локалізації',
     dateValue: '07.08.2026',
     genre: 'RPG, Пригоди, Колекціонування істот',

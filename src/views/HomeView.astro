@@ -6,7 +6,7 @@ import NewsList from '../components/NewsList.astro';
 import {
   PROJECTS,
   MYSTERY_PROJECTS,
-  getSteamHeaderUrl,
+  getProjectCoverUrl,
   getProjectProgress,
 } from '../data/projects';
 import { NEWS_ITEMS } from '../data/news';
@@ -117,7 +117,7 @@ const contributionTrack = [...contributionList, ...contributionList];
         <div class="featured-media">
           <div class="ratio-header featured-cover-wrap">
             <img
-              src={getSteamHeaderUrl(featuredProject.steamAppId)}
+              src={getProjectCoverUrl(featuredProject, base)}
               alt={featuredProject.title}
               width="460"
               height="215"
@@ -167,7 +167,7 @@ const contributionTrack = [...contributionList, ...contributionList];
               >
                 <div class="ratio-header home-card-media">
                   <img
-                    src={getSteamHeaderUrl(project.steamAppId)}
+                    src={getProjectCoverUrl(project, base)}
                     alt={project.title}
                     width="460"
                     height="215"

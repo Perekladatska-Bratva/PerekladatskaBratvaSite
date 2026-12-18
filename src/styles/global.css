@@ -706,6 +706,20 @@ html[data-theme='dark'] .card-link:hover {
   height: 100%;
 }
 
+/* Full uncropped 16:9 cover inside a 460:215 grid card with soft blurred backdrop */
+.cover-contain-wrap > .cover-backdrop {
+  object-fit: cover;
+  filter: blur(16px) brightness(0.86);
+  transform: scale(1.14);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cover-contain-wrap > .cover-contain-img {
+  object-fit: contain !important;
+  z-index: 1;
+}
+
 /* Editorial News List (shared by Home and Project Detail) */
 .news-list {
   border-top: 1px solid var(--border-strong);

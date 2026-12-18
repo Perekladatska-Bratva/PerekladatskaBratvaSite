@@ -114,13 +114,13 @@ const contributionTrack = [...contributionList, ...contributionList];
         href={`${base}/projects/${featuredProject.slug}/`}
         class="card card-link featured-card"
       >
-        <div class="featured-media">
-          <div class="ratio-header featured-cover-wrap">
+        <div class={`featured-media ${featuredProject.coverAspect === '16x9' ? 'featured-media-16x9' : ''}`}>
+          <div class={`${featuredProject.coverAspect === '16x9' ? 'ratio-16x9' : 'ratio-header'} featured-cover-wrap`}>
             <img
               src={getProjectCoverUrl(featuredProject, base)}
               alt={featuredProject.title}
-              width="460"
-              height="215"
+              width={featuredProject.coverAspect === '16x9' ? '1280' : '460'}
+              height={featuredProject.coverAspect === '16x9' ? '720' : '215'}
               class="featured-img media-zoom"
             />
           </div>
@@ -733,6 +733,16 @@ const contributionTrack = [...contributionList, ...contributionList];
     border-right: 1px solid var(--border-subtle);
   }
 
+  .featured-media-16x9 {
+    align-items: stretch;
+  }
+
+  .featured-media-16x9 .featured-cover-wrap {
+    height: 100%;
+    padding-top: 0;
+    min-height: 320px;
+  }
+
   .featured-cover-wrap {
     width: 100%;
   }
@@ -1119,6 +1129,12 @@ const contributionTrack = [...contributionList, ...contributionList];
     .featured-media {
       border-right: none;
       border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .featured-media-16x9 .featured-cover-wrap {
+      height: 0;
+      min-height: 0;
+      padding-top: 56.25%;
     }
   }
 

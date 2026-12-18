@@ -91,14 +91,25 @@ const totalCount = PROJECTS.length + upcomingCount;
                 class="card card-link project-card"
                 data-status={project.status}
               >
-                <div class="ratio-header project-cover-wrap">
+                <div class={`ratio-header project-cover-wrap ${project.coverAspect === '16x9' ? 'cover-contain-wrap' : ''}`}>
+                  {project.coverAspect === '16x9' && (
+                    <img
+                      src={getProjectCoverUrl(project, base)}
+                      alt=""
+                      aria-hidden="true"
+                      width="460"
+                      height="215"
+                      loading="lazy"
+                      class="cover-backdrop"
+                    />
+                  )}
                   <img
                     src={getProjectCoverUrl(project, base)}
                     alt={project.title}
-                    width="460"
-                    height="215"
+                    width={project.coverAspect === '16x9' ? '1280' : '460'}
+                    height={project.coverAspect === '16x9' ? '720' : '215'}
                     loading="lazy"
-                    class="project-cover media-zoom"
+                    class={`project-cover media-zoom ${project.coverAspect === '16x9' ? 'cover-contain-img' : ''}`}
                   />
                 </div>
 

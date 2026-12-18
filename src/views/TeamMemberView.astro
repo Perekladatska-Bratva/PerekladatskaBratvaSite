@@ -170,14 +170,25 @@ const skills = member.skills ?? [];
             {
               memberProjects.map(({ project, rolesUk, rolesListAttr }) => (
                 <a href={`${base}/projects/${project.slug}/`} class="card card-link member-project-card">
-                  <div class="ratio-header member-project-media">
+                  <div class={`ratio-header member-project-media ${project.coverAspect === '16x9' ? 'cover-contain-wrap' : ''}`}>
+                    {project.coverAspect === '16x9' && (
+                      <img
+                        src={getProjectCoverUrl(project, base)}
+                        alt=""
+                        aria-hidden="true"
+                        width="460"
+                        height="215"
+                        loading="lazy"
+                        class="cover-backdrop"
+                      />
+                    )}
                     <img
                       src={getProjectCoverUrl(project, base)}
                       alt={project.title}
-                      width="460"
-                      height="215"
+                      width={project.coverAspect === '16x9' ? '1280' : '460'}
+                      height={project.coverAspect === '16x9' ? '720' : '215'}
                       loading="lazy"
-                      class="member-project-img media-zoom"
+                      class={`member-project-img media-zoom ${project.coverAspect === '16x9' ? 'cover-contain-img' : ''}`}
                     />
                   </div>
                   <div class="member-project-body">

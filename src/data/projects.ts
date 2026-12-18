@@ -60,6 +60,8 @@ export interface Project {
   steamAppId: number;
   /** Локальний кастомний банер у public/ (замінює стандартну обкладинку Steam) */
   coverImage?: string;
+  /** Пропорція кастомного банера ('16x9' для широкоформатних банерів замість Steam 460x215) */
+  coverAspect?: 'steam' | '16x9';
   dateLabel: string;
   dateValue: string;
   genre: string;
@@ -162,6 +164,7 @@ export const PROJECTS: Project[] = [
     releaseDate: '07.08.2026',
     steamAppId: 1321440,
     coverImage: '/images/covers/cassette-beasts.jpg',
+    coverAspect: '16x9',
     dateLabel: 'Дата релізу локалізації',
     dateValue: '07.08.2026',
     genre: 'RPG, Пригоди, Колекціонування істот',

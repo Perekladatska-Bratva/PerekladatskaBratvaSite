@@ -83,6 +83,13 @@ html[data-lang='uk'] [data-lang-only='en'] {
   display: none !important;
 }
 
+/* Prevent brief Ukrainian text flash while English is applied on navigation */
+html[data-lang='en']:not([data-i18n-ready='true']) .site-header,
+html[data-lang='en']:not([data-i18n-ready='true']) main,
+html[data-lang='en']:not([data-i18n-ready='true']) .site-footer {
+  opacity: 0;
+}
+
 *,
 *::before,
 *::after {

@@ -72,15 +72,26 @@ const clientTablesJson = JSON.stringify(buildClientTables());
           if (qLang === 'en' || qLang === 'uk') {
             lang = qLang;
             window.localStorage.setItem('pb-lang', lang);
+            document.cookie = 'pb_lang=' + lang + '; path=/; max-age=31536000; SameSite=Lax';
           } else {
             var savedLang = window.localStorage.getItem('pb-lang');
             if (savedLang === 'en' || savedLang === 'uk') {
               lang = savedLang;
+            } else {
+              var m = document.cookie.match(/(?:^|;\s*)pb_lang=(en|uk)(?:;|$)/);
+              if (m) lang = m[1];
             }
           }
         } catch (e) {}
         document.documentElement.lang = lang;
         document.documentElement.setAttribute('data-lang', lang);
+        if (lang === 'uk') {
+          document.documentElement.setAttribute('data-i18n-ready', 'true');
+        } else {
+          window.setTimeout(function () {
+            document.documentElement.setAttribute('data-i18n-ready', 'true');
+          }, 400);
+        }
 
         try {
           var savedMotion = window.localStorage.getItem('pb-reduced-motion');

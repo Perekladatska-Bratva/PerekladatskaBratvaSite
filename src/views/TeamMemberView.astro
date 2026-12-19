@@ -8,6 +8,7 @@ import {
   getMemberAggregatedRoles,
 } from '../data/projects';
 import { tUk } from '../i18n/dictionary';
+import { buildBreadcrumbList, buildMemberProfilePage } from '../utils/jsonLd';
 
 interface Props {
   member: TeamMember;
@@ -41,13 +42,31 @@ const aboutParagraphs =
 
 const links = member.links ?? [];
 const skills = member.skills ?? [];
+const siteUrl = Astro.site ?? new URL('https://perekladatska-bratva.github.io');
+const memberPageUrl = new URL(`${base}/team/${member.id}/`, siteUrl).toString();
+const memberDescription = `${member.name} - ${member.primaryRole} | ${tUk('brand.full')}`;
+const memberJsonLd = [
+  buildBreadcrumbList(siteUrl, base, [
+    { name: tUk('nav.home'), path: '/' },
+    { name: tUk('nav.team'), path: '/team/' },
+    { name: member.name, path: `/team/${member.id}/` },
+  ]),
+  buildMemberProfilePage(member, {
+    site: siteUrl,
+    base,
+    pageUrl: memberPageUrl,
+    roles: aggregatedRolesUk,
+    description: aboutParagraphs[0] ?? memberDescription,
+  }),
+];
 ---
 
 <BaseLayout
   title={`${member.name} | ${tUk('brand.full')}`}
   titlePrefix={member.name}
-  description={`${member.name} - ${member.primaryRole} | ${tUk('brand.full')}`}
+  description={memberDescription}
   accentColor={member.accentColor}
+  jsonLd={memberJsonLd}
 >
   <section class="section">
     <div class="container">

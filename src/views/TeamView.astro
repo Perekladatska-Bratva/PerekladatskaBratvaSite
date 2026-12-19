@@ -4,14 +4,21 @@ import { PUBLIC_TEAM } from '../data/team';
 import { getProjectsForMember } from '../data/projects';
 import { RECRUITMENT_FORM_URL } from '../data/support';
 import { tUk } from '../i18n/dictionary';
+import { buildBreadcrumbList } from '../utils/jsonLd';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteUrl = Astro.site ?? new URL('https://perekladatska-bratva.github.io');
+const teamJsonLd = buildBreadcrumbList(siteUrl, base, [
+  { name: tUk('nav.home'), path: '/' },
+  { name: tUk('nav.team'), path: '/team/' },
+]);
 ---
 
 <BaseLayout
   title={tUk('meta.teamTitle')}
   titleKey="meta.teamTitle"
   description={tUk('meta.teamDesc')}
+  jsonLd={teamJsonLd}
 >
   <section class="section">
     <div class="container">

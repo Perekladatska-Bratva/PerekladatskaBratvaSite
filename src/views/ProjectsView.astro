@@ -10,8 +10,14 @@ import {
 } from '../data/projects';
 import { SITE_LINKS } from '../data/links';
 import { tUk } from '../i18n/dictionary';
+import { buildBreadcrumbList } from '../utils/jsonLd';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteUrl = Astro.site ?? new URL('https://perekladatska-bratva.github.io');
+const projectsJsonLd = buildBreadcrumbList(siteUrl, base, [
+  { name: tUk('nav.home'), path: '/' },
+  { name: tUk('nav.projects'), path: '/projects/' },
+]);
 const completedCount = PROJECTS.filter((p) => p.status === 'completed').length;
 const activeCount = PROJECTS.filter((p) => p.status === 'in-progress').length;
 const upcomingCount = MYSTERY_PROJECTS.length;
@@ -22,6 +28,7 @@ const totalCount = PROJECTS.length + upcomingCount;
   title={tUk('meta.projectsTitle')}
   titleKey="meta.projectsTitle"
   description={tUk('meta.projectsDesc')}
+  jsonLd={projectsJsonLd}
 >
   <section class="section">
     <div class="container">

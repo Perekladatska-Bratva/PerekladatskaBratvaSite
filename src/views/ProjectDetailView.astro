@@ -12,6 +12,7 @@ import { TEAM_BY_ID, formatRole, sortRoles } from '../data/team';
 import { getNewsForProject } from '../data/news';
 import { SITE_LINKS } from '../data/links';
 import { tUk } from '../i18n/dictionary';
+import { buildBreadcrumbList, buildProjectSchema } from '../utils/jsonLd';
 
 interface Props {
   project: Project;
@@ -85,6 +86,24 @@ const contributors = project.contributors
     };
   })
   .filter((item): item is NonNullable<typeof item> => item !== null);
+
+const siteUrl = Astro.site ?? new URL('https://perekladatska-bratva.github.io');
+const pageUrl = new URL(`${base}/projects/${project.slug}/`, siteUrl).toString();
+const projectJsonLd = [
+  buildBreadcrumbList(siteUrl, base, [
+    { name: tUk('nav.home'), path: '/' },
+    { name: tUk('nav.projects'), path: '/projects/' },
+    { name: project.title, path: `/projects/${project.slug}/` },
+  ]),
+  buildProjectSchema(project, {
+    site: siteUrl,
+    base,
+    pageUrl,
+    imageUrl: ogCoverUrl,
+    description: seoDescription,
+    updatedAt: progress.updatedAt,
+  }),
+];
 ---
 
 <BaseLayout
@@ -97,6 +116,7 @@ const contributors = project.contributors
   ogImageHeight={ogCoverHeight}
   ogImageAlt={`${project.title} - українська локалізація`}
   accentColor={project.accentColor}
+  jsonLd={projectJsonLd}
 >
   <section class="section project-hero-section">
     <div class="container">

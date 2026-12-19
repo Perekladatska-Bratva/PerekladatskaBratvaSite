@@ -5,6 +5,7 @@ import { FOOTER_LINKS } from '../data/links';
 import { PROJECTS } from '../data/projects';
 import { buildClientTables, tUk } from '../i18n/dictionary';
 import { buildScopedThemeCss } from '../utils/accentTheme';
+import { buildBaseGraph, serializeJsonLd, type JsonLdNode } from '../utils/jsonLd';
 
 interface Props {
   title: string;
@@ -17,6 +18,7 @@ interface Props {
   ogImageHeight?: number;
   ogImageAlt?: string;
   accentColor?: string;
+  jsonLd?: JsonLdNode | JsonLdNode[];
 }
 
 const {
@@ -30,16 +32,20 @@ const {
   ogImageHeight = 207,
   ogImageAlt = title,
   accentColor,
+  jsonLd,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteUrl = Astro.site ?? new URL('https://perekladatska-bratva.github.io');
 const canonicalPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
-const resolvedOgImage = ogImage ?? new URL(`${base}/images/og-banner.png`, Astro.site).toString();
+const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+const resolvedOgImage = ogImage ?? new URL(`${base}/images/og-banner.png`, siteUrl).toString();
 const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 const scopedThemeCss = buildScopedThemeCss(accentColor);
 const clientTablesJson = JSON.stringify(buildClientTables());
 const i18nAssetVersion = Date.now().toString(36);
+const extraJsonLd = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const jsonLdScript = serializeJsonLd([...buildBaseGraph(siteUrl, base), ...extraJsonLd]);
 ---
 
 <!doctype html>
@@ -130,6 +136,7 @@ const i18nAssetVersion = Date.now().toString(36);
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="canonical" href={canonicalUrl} />
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+    <script type="application/ld+json" is:inline set:html={jsonLdScript} />
     <script
       is:inline
       defer

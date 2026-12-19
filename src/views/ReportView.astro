@@ -3,15 +3,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { PROJECTS } from '../data/projects';
 import { REPORT_CONFIG, ISSUE_TYPES } from '../data/report';
 import { tUk } from '../i18n/dictionary';
+import { buildBreadcrumbList } from '../utils/jsonLd';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const returnUrl = new URL(`${base}/report/?sent=1`, Astro.site).toString();
+const siteUrl = Astro.site ?? new URL('https://perekladatska-bratva.github.io');
+const returnUrl = new URL(`${base}/report/?sent=1`, siteUrl).toString();
+const reportJsonLd = buildBreadcrumbList(siteUrl, base, [
+  { name: tUk('nav.home'), path: '/' },
+  { name: tUk('nav.report'), path: '/report/' },
+]);
 ---
 
 <BaseLayout
   title={tUk('meta.reportTitle')}
   titleKey="meta.reportTitle"
   description={tUk('meta.reportDesc')}
+  jsonLd={reportJsonLd}
 >
   <section class="section">
     <div class="container">

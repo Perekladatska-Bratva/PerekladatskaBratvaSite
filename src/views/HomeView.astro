@@ -15,8 +15,10 @@ import { RECRUITMENT_FORM_URL } from '../data/support';
 import { SUPPORTERS } from '../data/supporters';
 import { SITE_LINKS } from '../data/links';
 import { tUk } from '../i18n/dictionary';
+import { buildFaqPage } from '../utils/jsonLd';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const homeJsonLd = buildFaqPage(MOD_FAQ);
 
 const completedCount = PROJECTS.filter((p) => p.status === 'completed').length;
 const activeCount = PROJECTS.filter((p) => p.status === 'in-progress').length;
@@ -38,6 +40,7 @@ const contributionTrack = [...contributionList, ...contributionList];
   title={tUk('meta.homeTitle')}
   titleKey="meta.homeTitle"
   description={tUk('meta.defaultDesc')}
+  jsonLd={homeJsonLd}
 >
   <!-- Clean Editorial Hero -->
   <section class="hero-section" id="hero-section">

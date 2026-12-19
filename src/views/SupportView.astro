@@ -3,14 +3,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SUPPORT_METHODS, RECRUITMENT_FORM_URL } from '../data/support';
 import { SITE_LINKS } from '../data/links';
 import { tUk } from '../i18n/dictionary';
+import { buildBreadcrumbList } from '../utils/jsonLd';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteUrl = Astro.site ?? new URL('https://perekladatska-bratva.github.io');
+const supportJsonLd = buildBreadcrumbList(siteUrl, base, [
+  { name: tUk('nav.home'), path: '/' },
+  { name: tUk('nav.support'), path: '/support/' },
+]);
 ---
 
 <BaseLayout
   title={tUk('meta.supportTitle')}
   titleKey="meta.supportTitle"
   description={tUk('meta.supportDesc')}
+  jsonLd={supportJsonLd}
 >
   <section class="section">
     <div class="container">

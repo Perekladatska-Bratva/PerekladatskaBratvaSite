@@ -201,6 +201,10 @@ const projectJsonLd = [
                       rel="noopener noreferrer"
                       class="btn btn-secondary"
                       data-i18n={`project.${project.slug}.link.${idx}`}
+                      data-umami-event="project-download"
+                      data-umami-event-project={project.slug}
+                      data-umami-event-target={item.label}
+                      data-umami-event-location="hero-links"
                     >
                       {item.label}
                     </a>
@@ -214,6 +218,10 @@ const projectJsonLd = [
                     rel="noopener noreferrer"
                     class="btn btn-primary"
                     data-i18n="detail.tgNewsBtn"
+                    data-umami-event="community-click"
+                    data-umami-event-network="telegram"
+                    data-umami-event-location="project-hero"
+                    data-umami-event-project={project.slug}
                   >
                     {tUk('detail.tgNewsBtn')}
                   </a>
@@ -526,6 +534,10 @@ const projectJsonLd = [
                       rel="noopener noreferrer"
                       class="btn btn-primary guide-action-btn"
                       data-i18n={`project.${project.slug}.guide.${guide.id}.action`}
+                      data-umami-event="project-download"
+                      data-umami-event-project={project.slug}
+                      data-umami-event-target={guide.store}
+                      data-umami-event-location="install-guide"
                     >
                       {guide.actionLabel}
                     </a>

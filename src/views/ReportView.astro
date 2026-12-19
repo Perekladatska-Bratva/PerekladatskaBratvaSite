@@ -552,6 +552,14 @@ const reportJsonLd = buildBreadcrumbList(siteUrl, base, [
         }
         if (firstInvalid) firstInvalid.focus();
       } else {
+        try {
+          if (window.umami && typeof window.umami.track === 'function') {
+            window.umami.track('report-submit', {
+              game: gameSelect.value,
+              type: typeSelect.value,
+            });
+          }
+        } catch (err) {}
         var submitBtn = document.getElementById('report-submit-btn');
         if (submitBtn) {
           submitBtn.setAttribute('disabled', 'disabled');

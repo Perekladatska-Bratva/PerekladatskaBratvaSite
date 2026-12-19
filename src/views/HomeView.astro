@@ -224,6 +224,9 @@ const contributionTrack = [...contributionList, ...contributionList];
           rel="noopener noreferrer"
           class="text-link"
           data-i18n="home.newsMore"
+          data-umami-event="community-click"
+          data-umami-event-network="telegram"
+          data-umami-event-location="home-news"
         >
           {tUk('home.newsMore')}
         </a>
@@ -319,6 +322,8 @@ const contributionTrack = [...contributionList, ...contributionList];
             rel="noopener noreferrer"
             class="btn btn-secondary"
             data-i18n="home.joinCta"
+            data-umami-event="recruitment-click"
+            data-umami-event-location="home"
           >
             {tUk('home.joinCta')}
           </a>

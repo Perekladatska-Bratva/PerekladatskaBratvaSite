@@ -202,13 +202,24 @@ const jsonLdScript = serializeJsonLd([...buildBaseGraph(siteUrl, base), ...extra
           <h3 class="footer-col-title" data-i18n="footer.colCommunity">{tUk('footer.colCommunity')}</h3>
           <ul class="footer-list">
             {
-              FOOTER_LINKS.map((link) => (
-                <li>
-                  <a href={link.url} target="_blank" rel="noopener noreferrer">
-                    {link.label}
-                  </a>
-                </li>
-              ))
+              FOOTER_LINKS.map((link) => {
+                const isSupportLink = link.id === 'donatello' || link.id === 'monobank';
+                return (
+                  <li>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-umami-event={isSupportLink ? 'support-click' : 'community-click'}
+                      data-umami-event-method={isSupportLink ? link.id : undefined}
+                      data-umami-event-network={!isSupportLink ? link.id : undefined}
+                      data-umami-event-location="footer"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })
             }
           </ul>
         </div>

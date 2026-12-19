@@ -496,6 +496,28 @@ export const UI_DICT: Record<string, BiText> = {
     en: 'If you are a rights holder with a concern about any material on this site or would like to discuss official localization, please contact us directly:',
   },
   'terms.crossLink': { uk: 'Переглянути Політику конфіденційності', en: 'Read Privacy Policy' },
+
+  'meta.notFoundTitle': {
+    uk: '404 - Сторінку не знайдено | Перекладацька Братва',
+    en: '404 - Page Not Found | Perekladatska Bratva',
+  },
+  'meta.notFoundDesc': {
+    uk: 'Запитувану сторінку не знайдено на сайті «Перекладацької Братви».',
+    en: 'The requested page was not found on the Perekladatska Bratva website.',
+  },
+  'notFound.kicker': { uk: 'Помилка 404', en: 'Error 404' },
+  'notFound.title': { uk: 'Сторінку не знайдено', en: 'Page not found' },
+  'notFound.desc': {
+    uk: 'Можливо, адреса змінилася або в посиланні є одрук. Поверніться на головну або відкрийте список наших локалізацій.',
+    en: 'The address may have changed or the link contains a typo. Return to the home page or open the list of our localizations.',
+  },
+  'notFound.homeBtn': { uk: 'На головну', en: 'Back to home' },
+  'notFound.projectsBtn': { uk: 'Усі проєкти', en: 'All projects' },
+  'notFound.reportHint': {
+    uk: 'Потрапили сюди за посиланням із нашого сайту?',
+    en: 'Got here from a link on our site?',
+  },
+  'notFound.reportLink': { uk: 'Повідомити про помилку', en: 'Report an issue' },
 };
 
 const ROLE_LABELS_EN: Record<RoleKey, string> = {

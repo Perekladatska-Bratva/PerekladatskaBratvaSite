@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_LINKS } from '../data/links';
+import { tUk } from '../i18n/dictionary';
+import { buildBreadcrumbList } from '../utils/jsonLd';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteUrl = Astro.site ?? new URL('https://perekladatska-bratva.github.io');
+const termsJsonLd = buildBreadcrumbList(siteUrl, base, [
+  { name: tUk('nav.home'), path: '/' },
+  { name: tUk('terms.title'), path: '/terms/' },
+]);
+---
+
+<BaseLayout
+  title={tUk('meta.termsTitle')}
+  titleKey="meta.termsTitle"
+  description={tUk('meta.termsDesc')}
+  jsonLd={termsJsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header-copy">
+          <h1 class="section-title" data-i18n="terms.title">{tUk('terms.title')}</h1>
+          <p class="section-subtitle" data-i18n="terms.subtitle">{tUk('terms.subtitle')}</p>
+          <p class="legal-updated" data-i18n="terms.updated">{tUk('terms.updated')}</p>
+        </div>
+      </div>
+
+      <article class="card legal-article">
+        <section class="legal-section">
+          <h2 class="legal-heading" data-i18n="terms.s1Title">{tUk('terms.s1Title')}</h2>
+          <p class="legal-text" data-i18n="terms.s1Body">{tUk('terms.s1Body')}</p>
+        </section>
+
+        <section class="legal-section">
+          <h2 class="legal-heading" data-i18n="terms.s2Title">{tUk('terms.s2Title')}</h2>
+          <p class="legal-text" data-i18n="terms.s2Body">{tUk('terms.s2Body')}</p>
+        </section>
+
+        <section class="legal-section">
+          <h2 class="legal-heading" data-i18n="terms.s3Title">{tUk('terms.s3Title')}</h2>
+          <p class="legal-text" data-i18n="terms.s3Body">{tUk('terms.s3Body')}</p>
+        </section>
+
+        <section class="legal-section">
+          <h2 class="legal-heading" data-i18n="terms.s4Title">{tUk('terms.s4Title')}</h2>
+          <p class="legal-text" data-i18n="terms.s4Body">{tUk('terms.s4Body')}</p>
+        </section>
+
+        <section class="legal-section">
+          <h2 class="legal-heading" data-i18n="terms.s5Title">{tUk('terms.s5Title')}</h2>
+          <p class="legal-text" data-i18n="terms.s5Body">{tUk('terms.s5Body')}</p>
+        </section>
+
+        <section class="legal-section">
+          <h2 class="legal-heading" data-i18n="terms.s6Title">{tUk('terms.s6Title')}</h2>
+          <p class="legal-text" data-i18n="terms.s6Body">{tUk('terms.s6Body')}</p>
+          <p class="legal-contact">
+            <a href={`mailto:${SITE_LINKS.email}`} class="text-link">{SITE_LINKS.email}</a>
+          </p>
+        </section>
+
+        <div class="legal-footer">
+          <a href={`${base}/privacy/`} class="text-link" data-i18n="terms.crossLink">
+            {tUk('terms.crossLink')}
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

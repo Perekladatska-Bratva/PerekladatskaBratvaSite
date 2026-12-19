@@ -227,6 +227,15 @@ const jsonLdScript = serializeJsonLd([...buildBaseGraph(siteUrl, base), ...extra
           </a>{' '}
           <span data-i18n="footer.analyticsSuffix">{tUk('footer.analyticsSuffix')}</span>
         </p>
+
+        <nav class="footer-legal-links" aria-label="Legal">
+          <a href={`${base}/privacy/`} class="footer-analytics-link" data-i18n="footer.privacy">
+            {tUk('footer.privacy')}
+          </a>
+          <a href={`${base}/terms/`} class="footer-analytics-link" data-i18n="footer.terms">
+            {tUk('footer.terms')}
+          </a>
+        </nav>
       </div>
     </footer>
 

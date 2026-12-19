@@ -371,6 +371,131 @@ export const UI_DICT: Record<string, BiText> = {
     en: 'Unsupported format: choose PNG, JPG, WebP or GIF.',
   },
   'report.errSummary': { uk: 'Перевірте заповнення полів', en: 'Please check the highlighted fields' },
+  'report.privacyPrefix': {
+    uk: 'Надсилаючи форму, ви погоджуєтеся з нашою',
+    en: 'By submitting this form, you agree to our',
+  },
+  'report.privacyLink': {
+    uk: 'Політикою конфіденційності',
+    en: 'Privacy Policy',
+  },
+
+  'footer.privacy': { uk: 'Конфіденційність', en: 'Privacy' },
+  'footer.terms': { uk: 'Умови використання', en: 'Terms' },
+
+  'meta.privacyTitle': {
+    uk: 'Політика конфіденційності | Перекладацька Братва',
+    en: 'Privacy Policy | Perekladatska Bratva',
+  },
+  'meta.privacyDesc': {
+    uk: 'Як сайт «Перекладацької Братви» обробляє базову аналітику, локальні налаштування браузера та звіти про помилки.',
+    en: 'How the Perekladatska Bratva website handles basic analytics, browser preferences, and bug reports.',
+  },
+  'meta.termsTitle': {
+    uk: 'Умови використання | Перекладацька Братва',
+    en: 'Terms of Use | Perekladatska Bratva',
+  },
+  'meta.termsDesc': {
+    uk: 'Правова інформація, дисклеймер щодо прав на ігри, правила поширення фанатських локалізацій та умови підтримки спілки.',
+    en: 'Legal notice, game IP disclaimer, fan localization distribution terms, and voluntary support policy.',
+  },
+
+  'privacy.title': { uk: 'Політика конфіденційності', en: 'Privacy Policy' },
+  'privacy.subtitle': {
+    uk: 'Коротко й без зайвих канцеляризмів про те, які дані використовує цей сайт і навіщо.',
+    en: 'A plain-language summary of what data this website uses and why.',
+  },
+  'privacy.updated': {
+    uk: 'Останнє оновлення: 19 грудня 2026 року',
+    en: 'Last updated: December 19, 2026',
+  },
+  'privacy.s1Title': { uk: '1. Хто ми', en: '1. Who we are' },
+  'privacy.s1Body': {
+    uk: '«Перекладацька Братва» (Perekladatska Bratva) - незалежна некомерційна спілка ентузіастів, яка створює українські локалізації відеоігор. Цей сайт є статичним і не має реєстрації, облікових записів чи рекламних трекерів.',
+    en: 'Perekladatska Bratva is an independent, non-commercial collective of enthusiasts creating Ukrainian video game localizations. This website is static and has no user accounts, logins, or ad trackers.',
+  },
+  'privacy.s2Title': { uk: '2. Базова аналітика відвідувань', en: '2. Basic visit analytics' },
+  'privacy.s2Body': {
+    uk: 'Для розуміння загальної відвідуваності (кількість переглядів сторінок, тип пристрою, країна без точної геолокації) ми використовуємо Umami Cloud. Сервіс працює без рекламних cookie, не зберігає особистих даних, не відстежує вас між різними сайтами та поважає налаштування Do Not Track у браузері.',
+    en: 'To understand overall traffic (page views, device type, country without precise location), we use Umami Cloud. It runs without tracking cookies, collects no personal data, does not track you across sites, and respects the browser Do Not Track setting.',
+  },
+  'privacy.s3Title': {
+    uk: '3. Локальні налаштування браузера (localStorage і cookie)',
+    en: '3. Local browser preferences (localStorage & cookie)',
+  },
+  'privacy.s3Body': {
+    uk: 'Щоб сайт запамʼятовував ваші налаштування, у вашому браузері локально зберігаються лише технічні значення:',
+    en: 'To remember your interface preferences, only strictly functional values are stored locally in your browser:',
+  },
+  'privacy.s3Item1': {
+    uk: 'pb-theme (localStorage) - обрана світла або темна тема;',
+    en: 'pb-theme (localStorage) - your selected light or dark theme;',
+  },
+  'privacy.s3Item2': {
+    uk: 'pb-lang (localStorage) та pb_lang (функціональний cookie) - обрана мова інтерфейсу (українська або англійська);',
+    en: 'pb-lang (localStorage) and pb_lang (functional cookie) - your selected interface language (Ukrainian or English);',
+  },
+  'privacy.s3Item3': {
+    uk: 'pb-reduced-motion (localStorage) - перемикач зменшення анімацій.',
+    en: 'pb-reduced-motion (localStorage) - your reduced motion preference.',
+  },
+  'privacy.s4Title': { uk: '4. Форма повідомлення про помилки', en: '4. Bug report form' },
+  'privacy.s4Body': {
+    uk: 'Коли ви надсилаєте звіт на сторінці «Помилки», введені дані (гра, версія, опис, опціональний скриншот і контакт для звʼязку) передаються через сервіс FormSubmit.co на нашу пошту perekladatskabratva@gmail.com. Ми використовуємо ці дані виключно для виправлення помилок у перекладі та, за потреби, уточнення деталей. Ми не передаємо їх стороннім особам і не використовуємо для розсилок.',
+    en: 'When you submit a report on the Report page, the fields you enter (game, version, description, optional screenshot, and optional contact) are forwarded via FormSubmit.co to perekladatskabratva@gmail.com. We use this information solely to fix localization issues and follow up if needed. We never sell, share, or use it for marketing.',
+  },
+  'privacy.s5Title': { uk: '5. Сторонні сервіси та зовнішні посилання', en: '5. Third-party services & external links' },
+  'privacy.s5Body': {
+    uk: 'Сайт розміщено на GitHub Pages і завантажує шрифти з Google Fonts. На сторінках ігор відеопрогравач YouTube завантажується лише після вашого кліку по превʼю. Переходи на зовнішні майданчики (Telegram, YouTube, GitHub, Steam, Donatello, Monobank, Google Forms, LBK Launcher) регулюються політиками конфіденційності відповідних сервісів.',
+    en: 'This site is hosted on GitHub Pages and loads typefaces from Google Fonts. On project pages, the YouTube embed loads only after you click the video preview. External links (Telegram, YouTube, GitHub, Steam, Donatello, Monobank, Google Forms, LBK Launcher) are governed by their respective privacy policies.',
+  },
+  'privacy.s6Title': { uk: '6. Ваші права та контакти', en: '6. Your rights & contact' },
+  'privacy.s6Body': {
+    uk: 'Якщо ви хочете видалити надісланий звіт про помилку, змінити або прибрати своє імʼя/нікнейм із блоку подяк на сайті чи маєте будь-які запитання щодо приватності, напишіть нам на пошту:',
+    en: 'If you would like to delete a submitted bug report, update or remove your name/nickname from the supporters section, or ask any privacy question, contact us at:',
+  },
+  'privacy.crossLink': { uk: 'Переглянути Умови використання', en: 'Read Terms of Use' },
+
+  'terms.title': { uk: 'Умови використання', en: 'Terms of Use' },
+  'terms.subtitle': {
+    uk: 'Правова інформація про фанатські локалізації, авторські права на ігри та добровільну підтримку спілки.',
+    en: 'Legal notice covering fan localizations, game copyrights, and voluntary community support.',
+  },
+  'terms.updated': {
+    uk: 'Останнє оновлення: 19 грудня 2026 року',
+    en: 'Last updated: December 19, 2026',
+  },
+  'terms.s1Title': { uk: '1. Неофіційні фанатські локалізації та права на ігри', en: '1. Unofficial fan localizations & game IP' },
+  'terms.s1Body': {
+    uk: '«Перекладацька Братва» є незалежною фанатською спілкою і не повʼязана з розробниками чи видавцями ігор, якщо на сторінці конкретного проєкту прямо не зазначено офіційну співпрацю. Усі назви ігор, логотипи, персонажі, зображення та торговельні марки належать їхнім законним правовласникам (зокрема Bytten Studio, Raw Fury, ATLUS, SEGA та іншим).',
+    en: 'Perekladatska Bratva is an independent fan collective and is not affiliated with game developers or publishers unless official collaboration is explicitly stated on a project page. All game titles, logos, characters, artwork, and trademarks belong to their respective copyright holders (including Bytten Studio, Raw Fury, ATLUS, SEGA, and others).',
+  },
+  'terms.s2Title': { uk: '2. Підтримка ліцензійних ігор (без піратства)', en: '2. Legitimate copies only (no piracy)' },
+  'terms.s2Body': {
+    uk: 'Наші українізатори містять лише файли перекладу, шрифтів і локалізованих текстур. Вони не містять самих ігор і не поширюють захищений авторським правом ігровий контент. Для використання локалізації потрібна легально придбана копія гри.',
+    en: 'Our localizations contain only translation files, fonts, and localized textures. They do not include game files or distribute copyrighted game binaries. A legally owned copy of the game is required to use any localization.',
+  },
+  'terms.s3Title': { uk: '3. Поширення «як є» (As Is)', en: '3. Provided "As Is"' },
+  'terms.s3Body': {
+    uk: 'Усі локалізації спілки поширюються безкоштовно та надаються за принципом «як є», без будь-яких гарантій. Хоча ми ретельно тестуємо релізи на сумісність зі збереженнями та досягненнями, перед встановленням модифікацій рекомендуємо робити резервну копію збережень гри.',
+    en: 'All localizations are distributed for free and provided "as is", without warranty of any kind. While we test releases carefully for compatibility with saves and achievements, we recommend backing up your game saves before installing any mod.',
+  },
+  'terms.s4Title': { uk: '4. Добровільна підтримка (донати)', en: '4. Voluntary support (donations)' },
+  'terms.s4Body': {
+    uk: 'Перекази через Donatello або Monobank є виключно добровільною підтримкою команди на технічні витрати та купівлю ігор для тестування. Донат не є оплатою товару, ліцензії чи передзамовленням і не гарантує конкретних термінів виходу перекладів.',
+    en: 'Contributions via Donatello or Monobank are strictly voluntary support for technical expenses and purchasing games for testing. Donations are not payment for a product, license, or pre-order, and do not guarantee specific release dates.',
+  },
+  'terms.s5Title': { uk: '5. Використання матеріалів перекладу', en: '5. Use of localization assets' },
+  'terms.s5Body': {
+    uk: 'Ви можете вільно ділитися посиланнями на наші релізи, записувати відео чи стріми з нашими українізаторами. Просимо не перезаливати файли перекладу на сторонні ресурси без зазначення авторства «Перекладацької Братви» та посилання на офіційну сторінку релізу, а також не використовувати наші переклади у комерційних цілях без узгодження з командою.',
+    en: 'You are welcome to share links to our releases and record videos or streams using our localizations. Please do not re-upload localization files to third-party sites without crediting Perekladatska Bratva and linking to the official release page, and do not use our work commercially without our permission.',
+  },
+  'terms.s6Title': { uk: '6. Звернення правовласників і контакти', en: '6. Rights holder requests & contact' },
+  'terms.s6Body': {
+    uk: 'Якщо ви є правовласником і маєте зауваження щодо матеріалів на сайті або хочете обговорити офіційну локалізацію, звʼяжіться з нами напряму:',
+    en: 'If you are a rights holder with a concern about any material on this site or would like to discuss official localization, please contact us directly:',
+  },
+  'terms.crossLink': { uk: 'Переглянути Політику конфіденційності', en: 'Read Privacy Policy' },
 };
 
 const ROLE_LABELS_EN: Record<RoleKey, string> = {

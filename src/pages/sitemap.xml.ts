@@ -20,6 +20,8 @@ export const GET: APIRoute = ({ site }) => {
     { path: '/team/', lastmod: today, changefreq: 'monthly', priority: '0.7' },
     { path: '/support/', lastmod: today, changefreq: 'monthly', priority: '0.6' },
     { path: '/report/', lastmod: today, changefreq: 'monthly', priority: '0.5' },
+    { path: '/privacy/', lastmod: today, changefreq: 'monthly', priority: '0.3' },
+    { path: '/terms/', lastmod: today, changefreq: 'monthly', priority: '0.3' },
   ];
 
   for (const project of PROJECTS) {

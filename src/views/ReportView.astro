@@ -218,6 +218,13 @@ const reportJsonLd = buildBreadcrumbList(siteUrl, base, [
               </button>
               <p class="form-status" id="report-form-status" role="status"></p>
             </div>
+
+            <p class="form-privacy-note">
+              <span data-i18n="report.privacyPrefix">{tUk('report.privacyPrefix')}</span>{' '}
+              <a href={`${base}/privacy/`} class="footer-analytics-link" data-i18n="report.privacyLink">
+                {tUk('report.privacyLink')}
+              </a>.
+            </p>
           </form>
         </div>
 

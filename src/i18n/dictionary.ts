@@ -416,8 +416,8 @@ export const UI_DICT: Record<string, BiText> = {
   },
   'privacy.s2Title': { uk: '2. Базова аналітика відвідувань', en: '2. Basic visit analytics' },
   'privacy.s2Body': {
-    uk: 'Для розуміння загальної відвідуваності (кількість переглядів сторінок, тип пристрою, країна без точної геолокації) ми використовуємо Umami Cloud. Сервіс працює без рекламних cookie, не зберігає особистих даних, не відстежує вас між різними сайтами та поважає налаштування Do Not Track у браузері.',
-    en: 'To understand overall traffic (page views, device type, country without precise location), we use Umami Cloud. It runs without tracking cookies, collects no personal data, does not track you across sites, and respects the browser Do Not Track setting.',
+    uk: 'Для розуміння загальної відвідуваності (кількість переглядів сторінок, тип пристрою, країна без точної геолокації) ми використовуємо Umami Cloud. Сервіс працює без рекламних cookie, не зберігає особистих даних і не відстежує вас між різними сайтами.',
+    en: 'To understand overall traffic (page views, device type, country without precise location), we use Umami Cloud. It runs without tracking cookies, collects no personal data, and does not track you across sites.',
   },
   'privacy.s3Title': {
     uk: '3. Локальні налаштування браузера (localStorage і cookie)',

@@ -82,7 +82,7 @@ export const UI_DICT: Record<string, BiText> = {
 
   'footer.about': {
     uk: 'Незалежна спілка ентузіастів, які у вільний час перекладають відеоігри українською мовою.',
-    en: 'An independent collective of enthusiasts crafting Ukrainian localizations for video games in our free time.',
+    en: 'An independent collective translating video games into Ukrainian in our free time.',
   },
   'footer.colSections': { uk: 'Розділи', en: 'Sections' },
   'footer.colGames': { uk: 'Ігри', en: 'Games' },
@@ -118,7 +118,7 @@ export const UI_DICT: Record<string, BiText> = {
   'home.projectsTitle': { uk: 'Наші локалізації', en: 'Our localizations' },
   'home.projectsSubtitle': {
     uk: 'Готові українізатори для завантаження та ігри, над якими команда працює просто зараз.',
-    en: 'Completed Ukrainian releases ready to play and projects currently in active production.',
+    en: 'Completed Ukrainian releases ready to play and games we are working on right now.',
   },
   'home.allProjects': { uk: 'Усі проєкти', en: 'All projects' },
   'home.readinessLabel': { uk: 'Готовність перекладу', en: 'Translation completion' },
@@ -127,8 +127,8 @@ export const UI_DICT: Record<string, BiText> = {
   'home.openProjectCta': { uk: 'Відкрити сторінку проєкту', en: 'Open project page' },
   'home.newsTitle': { uk: 'Останні оновлення', en: 'Latest updates' },
   'home.newsSubtitle': {
-    uk: 'Ключова інформація з нашого Telegram-каналу.',
-    en: 'Key updates from our Telegram channel.',
+    uk: 'Оновлення та анонси з нашого Telegram-каналу.',
+    en: 'Updates and announcements from our Telegram channel.',
   },
   'home.newsMore': { uk: 'Уся стрічка в Telegram', en: 'Full feed on Telegram' },
   'home.partnerKicker': { uk: 'Для розробників та видавців', en: 'For developers & publishers' },
@@ -145,7 +145,7 @@ export const UI_DICT: Record<string, BiText> = {
   'home.faqTitle': { uk: 'Часті питання', en: 'Frequently asked questions' },
   'home.faqSubtitle': {
     uk: 'Відповіді щодо запуску українізаторів у Steam, Epic Games, на Linux та Steam Deck.',
-    en: 'Key answers about our Ukrainian localizations, platform compatibility and feedback.',
+    en: 'Common questions about our Ukrainian localizations, platform support, and bug reports.',
   },
   'home.faqReportLink': { uk: 'Повідомити про помилку', en: 'Report an issue' },
   'home.supportTitle': { uk: 'Усі наші переклади безкоштовні', en: 'All our localizations are free' },
@@ -155,7 +155,7 @@ export const UI_DICT: Record<string, BiText> = {
   },
   'home.supportCta': { uk: 'Підтримати спілку', en: 'Support the collective' },
   'home.joinCta': { uk: 'Долучитися до команди', en: 'Join the team' },
-  'home.thanksTitle': { uk: 'Подяки спільноті', en: 'Community acknowledgments' },
+  'home.thanksTitle': { uk: 'Подяки спільноті', en: 'Community thanks' },
   'home.thanksSubtitle': {
     uk: 'Люди та проєкти, які підтримали нас фінансово або допомогли з розробкою. Наведіть курсор або натисніть паузу, щоб зупинити прокрутку.',
     en: 'People and projects who supported us financially or contributed to our work. Hover or press pause to stop scrolling.',
@@ -170,7 +170,7 @@ export const UI_DICT: Record<string, BiText> = {
   'projects.title': { uk: 'Проєкти', en: 'Projects' },
   'projects.subtitle': {
     uk: 'Оберіть гру, щоб переглянути скриншоти локалізації, поступ перекладу, інструкцію встановлення та команду проєкту.',
-    en: 'Select a game to inspect localization screenshots, translation progress, installation guides and project credits.',
+    en: 'Select a game to view localization screenshots, translation progress, installation guides and project credits.',
   },
   'projects.filterAll': { uk: 'Усі', en: 'All' },
   'projects.filterCompleted': { uk: 'Завершені', en: 'Completed' },
@@ -218,11 +218,11 @@ export const UI_DICT: Record<string, BiText> = {
     en: 'Select your platform and storefront to view step-by-step installation instructions.',
   },
   'detail.teamTitle': { uk: 'Команда проєкту', en: 'Project team' },
-  'detail.teamSubtitlePrefix': { uk: 'Ролі учасників у межах локалізації', en: 'Contributor roles for' },
+  'detail.teamSubtitlePrefix': { uk: 'Учасники, які працюють над локалізацією', en: 'Contributor roles for' },
   'detail.newsTitle': { uk: 'Новини проєкту', en: 'Project updates' },
   'detail.newsSubtitlePrefix': {
-    uk: 'Хроніка оновлень та етапів локалізації',
-    en: 'Timeline of localization updates for',
+    uk: 'Оновлення та новини локалізації',
+    en: 'Localization updates for',
   },
   'detail.newsSubtitleSuffix': {
     uk: 'із нашого Telegram-каналу.',
@@ -259,12 +259,12 @@ export const UI_DICT: Record<string, BiText> = {
   'support.title': { uk: 'Підтримати спілку', en: 'Support the collective' },
   'support.subtitle': {
     uk: 'Усі локалізації «Перекладацької Братви» створюються ентузіастами у вільний час та поширюються безкоштовно. Нижче зібрано способи підтримати нашу роботу.',
-    en: 'All localizations by Perekladatska Bratva are crafted by enthusiasts and distributed for free. Here is how you can support our work.',
+    en: 'All localizations by Perekladatska Bratva are made by volunteers and distributed for free. Here is how you can support our work.',
   },
   'support.plannedBadge': { uk: 'Невдовзі', en: 'Coming soon' },
   'support.helpTitle': { uk: 'Допомога без донату', en: 'Non-financial support' },
   'support.helpDesc': {
-    uk: 'Не менш важливою є активна участь спільноти в розвитку українських перекладів:',
+    uk: 'Допомогти проєктам можна не лише донатом:',
     en: 'Community involvement helps us just as much:',
   },
   'support.helpItem1': {
@@ -524,7 +524,7 @@ const PROJECT_EN: Record<
     shortDescription:
       'An open-world adventure RPG where you record monsters onto cassette tapes, transform into them in turn-based battles and fuse any two forms together.',
     description:
-      'Stranded on the remote island of New Wirral, you record extraordinary monsters onto retro cassette tapes, transform into them during tactical turn-based battles, fuse any two forms into unique combinations and explore the world alongside your companions. Our Ukrainian localization covers over 11,300 lines of text including the Pier of the Unknown DLC and Steam achievements.',
+      'Stranded on the remote island of New Wirral, you record monsters onto retro cassette tapes, transform into them in turn-based battles, fuse any two forms together, and explore the island with your companions. Our Ukrainian localization covers over 11,300 lines of text including the Pier of the Unknown DLC and Steam achievements.',
     videoTitle: 'Ukrainian localization showcase for Cassette Beasts',
     linkLabels: {
       'Репозиторій GitHub': 'GitHub Repository',
@@ -600,14 +600,14 @@ const PROJECT_EN: Record<
     shortDescription:
       'A modern remake of the iconic JRPG about high school students living normal lives by day and exploring the Tartarus tower during the hidden Dark Hour.',
     description:
-      'A transfer student awakens the power of Persona and joins the Specialized Extracurricular Execution Squad (SEES). Between classes, friendships and city life lies the hidden Dark Hour, when school transforms into the labyrinth of Tartarus filled with dangerous Shadows. Deep storytelling, social links and stylish turn-based combat rebuilt with modern visuals.',
+      'A transfer student awakens the power of Persona and joins the Specialized Extracurricular Execution Squad (SEES). Between classes, friendships and city life lies the hidden Dark Hour, when school transforms into the labyrinth of Tartarus filled with dangerous Shadows. It combines a story-driven campaign, social links, and turn-based combat in a full visual remake.',
   },
   'catherine-classic': {
     genre: 'Puzzle, Adventure, Psychological Thriller',
     shortDescription:
-      'An atmospheric psychological thriller and puzzle game by Atlus about love, commitment and nightmares turned into collapsing block towers.',
+      'A psychological thriller and puzzle game by Atlus about love, commitment and nightmares turned into collapsing block towers.',
     description:
-      'Vincent Brooks finds himself torn between his long-time girlfriend Katherine, who is ready for marriage, and a mysterious woman with the same name. Every night his fears take the form of a deadly puzzle: to survive until morning, he must climb to the top of a constantly collapsing tower of blocks.',
+      'Vincent Brooks is caught between his long-time girlfriend Katherine, who is ready for marriage, and a mysterious woman with the same name. Every night his fears take the form of a deadly puzzle: to survive until morning, he must climb to the top of a constantly collapsing tower of blocks.',
   },
 };
 

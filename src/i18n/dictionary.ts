@@ -182,7 +182,7 @@ export const UI_DICT: Record<string, BiText> = {
   'detail.back': { uk: 'Усі проєкти', en: 'All projects' },
   'detail.titleSuffix': { uk: 'українською', en: 'in Ukrainian' },
   'detail.seoTitleSuffix': {
-    uk: 'українізатор - переклад українською',
+    uk: 'українізатор',
     en: 'Ukrainian localization',
   },
   'detail.developer': { uk: 'Розробник', en: 'Developer' },

@@ -139,8 +139,22 @@ function parsePagePosts(html) {
   return { posts, minId };
 }
 
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+const ALLOWED_TG_IMAGE_HOSTS = ['.cdn-telegram.org', '.telesco.pe', '.telegram.org'];
+
+function isAllowedTelegramImageUrl(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    return ALLOWED_TG_IMAGE_HOSTS.some((suffix) => host === suffix.slice(1) || host.endsWith(suffix));
+  } catch {
+    return false;
+  }
+}
+
 async function cachePostImage(postId, photoUrl) {
-  if (!photoUrl) return undefined;
+  if (!photoUrl || !isAllowedTelegramImageUrl(photoUrl)) return undefined;
   const filename = `tg-${postId}.jpg`;
   const filePath = path.join(IMAGE_OUT_DIR, filename);
 
@@ -156,8 +170,12 @@ async function cachePostImage(postId, photoUrl) {
       headers: { 'User-Agent': 'Mozilla/5.0' },
     });
     if (!res.ok) return undefined;
+    const contentType = (res.headers.get('content-type') || '').toLowerCase();
+    if (!contentType.startsWith('image/')) return undefined;
+    const contentLength = Number(res.headers.get('content-length') || 0);
+    if (contentLength > MAX_IMAGE_BYTES) return undefined;
     const bytes = Buffer.from(await res.arrayBuffer());
-    if (bytes.length < 512) return undefined;
+    if (bytes.length < 512 || bytes.length > MAX_IMAGE_BYTES) return undefined;
     await fs.mkdir(IMAGE_OUT_DIR, { recursive: true });
     await fs.writeFile(filePath, bytes);
     return `/images/news/${filename}`;

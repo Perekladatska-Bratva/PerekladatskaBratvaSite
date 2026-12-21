@@ -35,7 +35,8 @@
     } catch (e) {}
 
     try {
-      document.cookie = 'pb_lang=' + lang + '; path=/; max-age=31536000; SameSite=Lax';
+      var secureFlag = window.location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = 'pb_lang=' + lang + '; path=/; max-age=31536000; SameSite=Lax' + secureFlag;
     } catch (e) {}
 
     try {

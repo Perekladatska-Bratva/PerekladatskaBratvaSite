@@ -1021,7 +1021,9 @@ html[data-theme='dark'] .card-link:hover {
   }
 }
 
-html.is-theme-glitch body {
+/* Apply filter to main/footer instead of body so sticky header never loses its containing block */
+html.is-theme-glitch #main-content,
+html.is-theme-glitch .site-footer {
   animation: pb-theme-glitch-body 360ms steps(3, end);
 }
 

@@ -114,7 +114,7 @@ body {
   display: flex;
   flex-direction: column;
   background-color: var(--bg-canvas);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 main {
@@ -1027,12 +1027,12 @@ html.is-theme-glitch .site-footer {
   animation: pb-theme-glitch-body 360ms steps(3, end);
 }
 
-html.is-theme-glitch::after {
-  content: '';
+.theme-glitch-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
   pointer-events: none;
+  opacity: 0;
   background:
     repeating-linear-gradient(
       to bottom,
@@ -1041,6 +1041,9 @@ html.is-theme-glitch::after {
       rgba(0, 0, 0, 0.14) 1px,
       rgba(0, 0, 0, 0.14) 3px
     );
+}
+
+html.is-theme-glitch .theme-glitch-overlay {
   animation: pb-theme-glitch-overlay 360ms steps(4, end) forwards;
 }
 

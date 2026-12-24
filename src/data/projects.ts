@@ -145,6 +145,28 @@ export function getProjectProgress(project: Project): ProjectProgress {
   };
 }
 
+// Weighted overall readiness normalized across defined stages: text 50%, editing 25%, textures 15%, fonts 10%
+export function getOverallProgress(progress: ProjectProgress): number {
+  const stages: Array<[number | undefined, number]> = [
+    [progress.translation, 0.5],
+    [progress.approval, 0.25],
+    [progress.textures, 0.15],
+    [progress.fonts, 0.1],
+  ];
+
+  let weightedSum = 0;
+  let weightTotal = 0;
+  for (const [value, weight] of stages) {
+    if (typeof value === 'number' && Number.isFinite(value)) {
+      weightedSum += Math.max(0, Math.min(100, value)) * weight;
+      weightTotal += weight;
+    }
+  }
+
+  if (weightTotal === 0) return 0;
+  return Math.round(weightedSum / weightTotal);
+}
+
 export const STATUS_LABELS: Record<ProjectStatus, string> = {
   completed: 'Завершено',
   'in-progress': 'У розробці',

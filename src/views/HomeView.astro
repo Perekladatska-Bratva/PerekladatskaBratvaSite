@@ -8,6 +8,7 @@ import {
   MYSTERY_PROJECTS,
   getProjectCoverUrl,
   getProjectProgress,
+  getOverallProgress,
 } from '../data/projects';
 import { NEWS_ITEMS } from '../data/news';
 import { MOD_FAQ } from '../data/faq';
@@ -146,7 +147,7 @@ const contributionTrack = [...contributionList, ...contributionList];
           <div class="featured-footer">
             <ProgressBar
               labelKey="home.readinessLabel"
-              value={featuredProgress.translation}
+              value={getOverallProgress(featuredProgress)}
               completed={true}
             />
             <div class="featured-cta-row">
@@ -194,7 +195,7 @@ const contributionTrack = [...contributionList, ...contributionList];
                   </p>
 
                   <div class="featured-footer">
-                    <ProgressBar labelKey="home.progressLabel" value={progress.translation} />
+                    <ProgressBar labelKey="home.progressLabel" value={getOverallProgress(progress)} />
                     <div class="featured-cta-row">
                       <span class="card-cta-label" data-i18n="home.openProjectCta">
                         {tUk('home.openProjectCta')}

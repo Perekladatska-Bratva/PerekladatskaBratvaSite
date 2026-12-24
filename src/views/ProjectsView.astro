@@ -7,6 +7,7 @@ import {
   MYSTERY_PROJECTS,
   getProjectCoverUrl,
   getProjectProgress,
+  getOverallProgress,
 } from '../data/projects';
 import { SITE_LINKS } from '../data/links';
 import { tUk } from '../i18n/dictionary';
@@ -137,7 +138,7 @@ const totalCount = PROJECTS.length + upcomingCount;
                   <div class="project-footer">
                     <ProgressBar
                       labelKey="home.progressLabel"
-                      value={progress.translation}
+                      value={getOverallProgress(progress)}
                       completed={isCompleted}
                     />
                     <span class="project-open-link" data-i18n="projects.openCard">

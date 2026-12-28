@@ -252,11 +252,84 @@ const jsonLdScript = serializeJsonLd([...buildBaseGraph(siteUrl, base), ...extra
           <a href={`${base}/terms/`} class="footer-analytics-link" data-i18n="footer.terms">
             {tUk('footer.terms')}
           </a>
+          <button
+            type="button"
+            class="footer-motion-btn"
+            id="motion-toggle"
+            aria-pressed="false"
+            aria-label={tUk('footer.motionAriaOn')}
+            title={tUk('footer.motionAriaOn')}
+          >
+            <svg class="icon-motion-on" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="15" cy="12" r="5" />
+              <path d="M2 8h5" />
+              <path d="M4 12h3" />
+              <path d="M2 16h5" />
+            </svg>
+            <svg class="icon-motion-off" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="6" />
+              <line x1="4" y1="4" x2="20" y2="20" />
+            </svg>
+            <span id="motion-toggle-label" data-i18n="footer.motionOn">{tUk('footer.motionOn')}</span>
+          </button>
         </nav>
       </div>
     </footer>
 
+    <div class="theme-glitch-overlay" id="theme-glitch-overlay" aria-hidden="true"></div>
     <script id="pb-i18n-data" type="application/json" set:html={clientTablesJson} />
     <script is:inline src={`${base}/scripts/i18n.js?v=${i18nAssetVersion}`}></script>
+    <script is:inline>
+      (function () {
+        var motionBtn = document.getElementById('motion-toggle');
+        var motionLabel = document.getElementById('motion-toggle-label');
+        if (!motionBtn) return;
+
+        function tr(key, fallback) {
+          return window.pbI18n ? window.pbI18n.t(key) : fallback;
+        }
+
+        function isReduced() {
+          return (
+            document.documentElement.getAttribute('data-reduced-motion') === 'true' ||
+            (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+          );
+        }
+
+        function syncMotionLabels() {
+          var reduced = isReduced();
+          var ariaLabel = reduced
+            ? tr('footer.motionAriaOff', 'Enable animations')
+            : tr('footer.motionAriaOn', 'Reduce motion');
+          motionBtn.setAttribute('aria-pressed', reduced ? 'true' : 'false');
+          motionBtn.setAttribute('aria-label', ariaLabel);
+          motionBtn.setAttribute('title', ariaLabel);
+          if (motionLabel) {
+            var textKey = reduced ? 'footer.motionOff' : 'footer.motionOn';
+            motionLabel.setAttribute('data-i18n', textKey);
+            motionLabel.textContent = tr(textKey, reduced ? 'Animations: Off' : 'Animations: On');
+          }
+        }
+
+        motionBtn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-reduced-motion') !== 'true';
+          if (next) {
+            document.documentElement.setAttribute('data-reduced-motion', 'true');
+          } else {
+            document.documentElement.removeAttribute('data-reduced-motion');
+          }
+          try {
+            window.localStorage.setItem('pb-reduced-motion', next ? 'true' : 'false');
+          } catch (e) {}
+          syncMotionLabels();
+          try {
+            window.dispatchEvent(new CustomEvent('pb:motionchange', { detail: { reduced: isReduced() } }));
+          } catch (e) {}
+        });
+
+        window.addEventListener('pb:langchange', syncMotionLabels);
+        syncMotionLabels();
+      })();
+    </script>
   </body>
 </html>

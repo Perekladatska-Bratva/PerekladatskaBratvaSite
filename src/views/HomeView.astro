@@ -47,7 +47,6 @@ const contributionTrack = [...contributionList, ...contributionList];
   <section class="hero-section" id="hero-section">
     <div class="container hero-grid">
       <div class="hero-copy hero-enter">
-        <p class="hero-kicker" data-i18n="home.kicker">{tUk('home.kicker')}</p>
         <h1 class="hero-title" data-i18n="home.h1">{tUk('home.h1')}</h1>
         <p class="hero-lead" data-i18n="home.lead">{tUk('home.lead')}</p>
 
@@ -242,7 +241,6 @@ const contributionTrack = [...contributionList, ...contributionList];
     <div class="container">
       <div class="card partner-card">
         <div class="partner-copy">
-          <p class="hero-kicker" data-i18n="home.partnerKicker">{tUk('home.partnerKicker')}</p>
           <h2 class="partner-title" data-i18n="home.partnerTitle">{tUk('home.partnerTitle')}</h2>
           <p class="partner-desc" data-i18n="home.partnerDesc">{tUk('home.partnerDesc')}</p>
         </div>
@@ -633,7 +631,7 @@ const contributionTrack = [...contributionList, ...contributionList];
   .hero-section {
     background-color: var(--bg-canvas);
     padding: 56px 0 64px;
-    min-height: calc(100vh - var(--header-height));
+    min-height: calc(100svh - var(--header-height));
     display: flex;
     align-items: center;
   }
@@ -641,43 +639,32 @@ const contributionTrack = [...contributionList, ...contributionList];
   .hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    grid-gap: 48px;
     gap: 48px;
     align-items: center;
   }
 
-  .hero-kicker {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--accent-ink);
-    margin-bottom: 14px;
-  }
-
   .hero-title {
-    font-size: clamp(1.875rem, 4.2vw, 3.125rem);
+    font-size: clamp(1.5rem, 6vw, 3.125rem);
     font-weight: 600;
     line-height: 1.08;
     letter-spacing: -0.03em;
     margin-bottom: 20px;
+    overflow-wrap: break-word;
   }
 
   .hero-lead {
     font-size: 1.0625rem;
     color: var(--text-secondary);
     line-height: 1.65;
-    max-width: 580px;
+    max-width: 58ch;
     margin-bottom: 28px;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 32px;
-  }
-
-  .hero-actions .btn {
-    margin-right: 12px;
-    margin-bottom: 12px;
   }
 
   .hero-facts {
@@ -725,7 +712,6 @@ const contributionTrack = [...contributionList, ...contributionList];
     max-width: 440px;
     height: auto;
     object-fit: contain;
-    will-change: transform, filter;
   }
 
   .featured-card {
@@ -769,8 +755,10 @@ const contributionTrack = [...contributionList, ...contributionList];
 
   .featured-meta-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     margin-bottom: 14px;
   }
 
@@ -870,11 +858,11 @@ const contributionTrack = [...contributionList, ...contributionList];
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: 10px;
   }
 
   .partner-actions .btn {
     width: 100%;
-    margin-bottom: 10px;
   }
 
   .partner-email-note {
@@ -988,12 +976,18 @@ const contributionTrack = [...contributionList, ...contributionList];
     font-weight: 600;
     cursor: pointer;
     flex-shrink: 0;
-    transition: background-color var(--transition), border-color var(--transition);
+    transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
   }
 
-  .marquee-toggle-btn:hover {
-    background-color: var(--bg-alt);
-    border-color: var(--text-primary);
+  @media (hover: hover) and (pointer: fine) {
+    .marquee-toggle-btn:hover {
+      background-color: var(--bg-alt);
+      border-color: var(--text-primary);
+    }
+  }
+
+  .marquee-toggle-btn:active {
+    transform: scale(0.96);
   }
 
   .marquee-toggle-btn .icon-play {
@@ -1161,14 +1155,23 @@ const contributionTrack = [...contributionList, ...contributionList];
     }
 
     .hero-facts {
-      grid-gap: 12px;
       gap: 12px;
     }
 
+    .hero-fact dd {
+      font-size: 1.375rem;
+    }
+
+    .hero-fact dt {
+      font-size: 0.75rem;
+      overflow-wrap: break-word;
+    }
+
     .hero-actions .btn,
-    .support-banner-actions .btn {
+    .support-banner-actions .btn,
+    .marquee-toggle-btn {
       width: 100%;
-      margin-right: 0;
+      justify-content: center;
     }
   }
 </style>

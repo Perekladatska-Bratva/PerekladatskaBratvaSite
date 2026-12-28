@@ -222,14 +222,12 @@ const totalCount = PROJECTS.length + upcomingCount;
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
-    margin-bottom: -8px;
+    gap: 8px;
   }
 
   .filter-btn {
     min-height: 44px;
     padding: 8px 16px;
-    margin-right: 8px;
-    margin-bottom: 8px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
     background-color: var(--bg-surface);
@@ -238,16 +236,18 @@ const totalCount = PROJECTS.length + upcomingCount;
     font-size: 0.875rem;
     font-weight: 500;
     cursor: pointer;
-    transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
   }
 
-  .filter-btn:last-child {
-    margin-right: 0;
+  @media (hover: hover) and (pointer: fine) {
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+    }
   }
 
-  .filter-btn:hover {
-    color: var(--text-primary);
-    border-color: var(--text-primary);
+  .filter-btn:not(:disabled):active {
+    transform: scale(0.96);
   }
 
   .filter-btn.is-active {
@@ -280,8 +280,10 @@ const totalCount = PROJECTS.length + upcomingCount;
 
   .project-meta-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     margin-bottom: 12px;
   }
 

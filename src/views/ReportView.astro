@@ -633,21 +633,26 @@ const reportJsonLd = buildBreadcrumbList(siteUrl, base, [
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-body);
-    font-size: clamp(0.875rem, 1.15vw, 0.96875rem);
+    font-size: 1rem;
     line-height: 1.4;
-    transition: border-color var(--transition), background-color var(--transition);
+    transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
   }
 
   .form-control::placeholder {
     color: var(--text-muted);
-    font-size: clamp(0.8125rem, 1.05vw, 0.9375rem);
+    font-size: 0.9375rem;
   }
 
-  .form-control:focus,
   .form-control:focus-visible {
-    outline: none;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(253, 128, 46, 0.22);
+  }
+
+  .form-control[aria-invalid='true']:focus-visible {
+    outline: 2px solid var(--status-danger);
+    outline-offset: 2px;
+    border-color: var(--status-danger);
   }
 
   .select-wrap {
@@ -743,7 +748,7 @@ const reportJsonLd = buildBreadcrumbList(siteUrl, base, [
   }
 
   .form-control[aria-invalid='true'] {
-    border-color: #c6382b;
+    border-color: var(--status-danger);
   }
 
   .form-textarea {

@@ -44,8 +44,8 @@ export const UI_DICT: Record<string, BiText> = {
     en: 'Perekladatska Bratva | Ukrainian Video Game Localizations',
   },
   'meta.defaultDesc': {
-    uk: 'Незалежне обʼєднання ентузіастів «Перекладацька Братва»: українські локалізації відеоігор.',
-    en: 'Perekladatska Bratva: independent Ukrainian video game localization collective. Full text, Cyrillic fonts, UI textures and custom tools.',
+    uk: 'Незалежна спілка «Перекладацька Братва»: перекладаємо відеоігри українською.',
+    en: 'Perekladatska Bratva: independent Ukrainian video game localization collective. Translation, Cyrillic fonts, UI textures, and custom tools.',
   },
   'meta.projectsTitle': {
     uk: 'Проєкти | Перекладацька Братва',
@@ -117,8 +117,8 @@ export const UI_DICT: Record<string, BiText> = {
   'home.statUpcoming': { uk: 'Проєктів у планах', en: 'Upcoming titles' },
   'home.projectsTitle': { uk: 'Наші локалізації', en: 'Our localizations' },
   'home.projectsSubtitle': {
-    uk: 'Готові українізатори для завантаження та ігри, над якими команда працює просто зараз.',
-    en: 'Completed Ukrainian releases ready to play and games we are working on right now.',
+    uk: 'Готові українізатори та ігри, які команда перекладає просто зараз.',
+    en: 'Ready-to-play Ukrainian releases and games we are translating right now.',
   },
   'home.allProjects': { uk: 'Усі проєкти', en: 'All projects' },
   'home.readinessLabel': { uk: 'Готовність локалізації', en: 'Localization readiness' },
@@ -137,8 +137,8 @@ export const UI_DICT: Record<string, BiText> = {
     en: 'Looking for Ukrainian localization for your game?',
   },
   'home.partnerDesc': {
-    uk: 'Ми відкриті до співпраці з інді-розробниками та видавцями для створення офіційних українських локалізацій.',
-    en: 'We are open to partnering with indie developers and publishers to bring official Ukrainian localizations to Steam and other platforms: full text translation, editorial QA, Cyrillic typography, texture redrawing and technical integration.',
+    uk: 'Співпрацюємо з інді-розробниками та видавцями над офіційними українськими локалізаціями.',
+    en: 'We work with indie developers and publishers on official Ukrainian localizations for Steam and other platforms: translation, editing, Cyrillic fonts, texture redrawing, and technical integration.',
   },
   'home.partnerEmailCta': { uk: 'Написати на пошту', en: 'Contact us by email' },
   'home.partnerProjectsCta': { uk: 'Переглянути портфоліо', en: 'View our portfolio' },
@@ -157,8 +157,8 @@ export const UI_DICT: Record<string, BiText> = {
   'home.joinCta': { uk: 'Долучитися до команди', en: 'Join the team' },
   'home.thanksTitle': { uk: 'Подяки спільноті', en: 'Community thanks' },
   'home.thanksSubtitle': {
-    uk: 'Люди та проєкти, які підтримали нас фінансово або допомогли з розробкою. Наведіть курсор або натисніть паузу, щоб зупинити прокрутку.',
-    en: 'People and projects who supported us financially or contributed to our work. Hover or press pause to stop scrolling.',
+    uk: 'Люди та проєкти, які підтримали нас грошима чи допомогою в роботі. Наведіть курсор або натисніть паузу, щоб зупинити рядок.',
+    en: 'People and projects who supported us financially or helped with our work. Hover or press pause to stop scrolling.',
   },
   'home.thanksFinancial': { uk: 'Фінансова підтримка', en: 'Financial supporters' },
   'home.thanksContribution': { uk: 'Внесок та допомога проєктам', en: 'Contributors & helpers' },
@@ -169,8 +169,8 @@ export const UI_DICT: Record<string, BiText> = {
 
   'projects.title': { uk: 'Проєкти', en: 'Projects' },
   'projects.subtitle': {
-    uk: 'Оберіть гру, щоб переглянути скриншоти локалізації, поступ перекладу, інструкцію встановлення та команду проєкту.',
-    en: 'Select a game to view localization screenshots, translation progress, installation guides and project credits.',
+    uk: 'Оберіть гру, щоб подивитися скриншоти, прогрес перекладу, інструкцію зі встановлення та склад команди.',
+    en: 'Pick a game to see screenshots, translation progress, installation steps, and project credits.',
   },
   'projects.filterAll': { uk: 'Усі', en: 'All' },
   'projects.filterCompleted': { uk: 'Завершені', en: 'Completed' },
@@ -214,8 +214,8 @@ export const UI_DICT: Record<string, BiText> = {
   'detail.barTextures': { uk: 'Текстури', en: 'UI textures' },
   'detail.installTitle': { uk: 'Встановлення українізатора', en: 'Installation guides' },
   'detail.installSubtitle': {
-    uk: 'Оберіть вашу платформу та ігровий майданчик, щоб переглянути покрокову інструкцію.',
-    en: 'Select your platform and storefront to view step-by-step installation instructions.',
+    uk: 'Оберіть платформу та майданчик, щоб відкрити інструкцію.',
+    en: 'Choose your platform and storefront for installation steps.',
   },
   'detail.teamTitle': { uk: 'Команда проєкту', en: 'Project team' },
   'detail.teamSubtitlePrefix': { uk: 'Учасники, які працюють над локалізацією', en: 'Contributor roles for' },
@@ -284,12 +284,12 @@ export const UI_DICT: Record<string, BiText> = {
 
   'report.title': { uk: 'Повідомити про помилку', en: 'Report an issue' },
   'report.subtitle': {
-    uk: 'Знайшли одрук, неперекладений рядок, помилку на текстурі чи маєте кращий варіант перекладу? Надішліть звіт напряму команді.',
-    en: 'Found a typo, untranslated line, texture glitch or have a better wording suggestion? Send a report directly to our team.',
+    uk: 'Помітили одрук, неперекладений рядок, хибу на текстурі чи маєте вдаліший варіант? Напишіть нам.',
+    en: 'Spotted a typo, untranslated line, texture glitch, or have a better wording idea? Let us know.',
   },
   'report.sentBanner': {
-    uk: 'Звіт успішно надіслано на пошту команди. Дякуємо за допомогу з покращенням перекладу!',
-    en: 'Your report has been sent to the team. Thank you for helping us improve the localization!',
+    uk: 'Звіт надіслано команді. Дякуємо, що допомагаєте робити переклад кращим!',
+    en: 'Report sent to the team. Thanks for helping make the localization better!',
   },
   'report.labelGame': { uk: 'Гра *', en: 'Game *' },
   'report.chooseGame': { uk: 'Оберіть гру...', en: 'Select a game...' },
@@ -411,13 +411,13 @@ export const UI_DICT: Record<string, BiText> = {
   },
   'privacy.s1Title': { uk: '1. Хто ми', en: '1. Who we are' },
   'privacy.s1Body': {
-    uk: '«Перекладацька Братва» (Perekladatska Bratva) - незалежна некомерційна спілка ентузіастів, яка створює українські локалізації відеоігор. Цей сайт є статичним і не має реєстрації, облікових записів чи рекламних трекерів.',
-    en: 'Perekladatska Bratva is an independent, non-commercial collective of enthusiasts creating Ukrainian video game localizations. This website is static and has no user accounts, logins, or ad trackers.',
+    uk: '«Перекладацька Братва» (Perekladatska Bratva) - незалежна некомерційна спілка ентузіастів, яка створює українські локалізації відеоігор. Цей сайт статичний: тут немає реєстрації, облікових записів чи рекламних трекерів.',
+    en: 'Perekladatska Bratva is an independent, non-commercial collective creating Ukrainian video game localizations. This site is static and has no user accounts, logins, or ad trackers.',
   },
   'privacy.s2Title': { uk: '2. Базова аналітика відвідувань', en: '2. Basic visit analytics' },
   'privacy.s2Body': {
-    uk: 'Для розуміння загальної відвідуваності (кількість переглядів сторінок, тип пристрою, країна без точної геолокації) ми використовуємо Umami Cloud. Сервіс працює без рекламних cookie, не зберігає особистих даних і не відстежує вас між різними сайтами.',
-    en: 'To understand overall traffic (page views, device type, country without precise location), we use Umami Cloud. It runs without tracking cookies, collects no personal data, and does not track you across sites.',
+    uk: 'Щоб бачити загальну відвідуваність (перегляди сторінок, тип пристрою, країну без точної геолокації), ми користуємося Umami Cloud. Сервіс працює без рекламних cookie, не зберігає особистих даних і не відстежує вас між іншими сайтами.',
+    en: 'To track basic traffic (page views, device type, country without precise location), we use Umami Cloud. It runs without tracking cookies, stores no personal data, and does not follow you across sites.',
   },
   'privacy.s3Title': {
     uk: '3. Локальні налаштування браузера (localStorage і cookie)',
@@ -467,7 +467,7 @@ export const UI_DICT: Record<string, BiText> = {
   },
   'terms.s1Title': { uk: '1. Неофіційні фанатські локалізації та права на ігри', en: '1. Unofficial fan localizations & game IP' },
   'terms.s1Body': {
-    uk: '«Перекладацька Братва» є незалежною фанатською спілкою і не повʼязана з розробниками чи видавцями ігор, якщо на сторінці конкретного проєкту прямо не зазначено офіційну співпрацю. Усі назви ігор, логотипи, персонажі, зображення та торговельні марки належать їхнім законним правовласникам (зокрема Bytten Studio, Raw Fury, ATLUS, SEGA та іншим).',
+    uk: '«Перекладацька Братва» - незалежна фанатська спілка, не повʼязана з розробниками чи видавцями ігор, якщо на сторінці конкретного проєкту прямо не зазначено офіційну співпрацю. Усі назви ігор, логотипи, персонажі, зображення та торговельні марки належать їхнім законним правовласникам (зокрема Bytten Studio, Raw Fury, ATLUS, SEGA та іншим).',
     en: 'Perekladatska Bratva is an independent fan collective and is not affiliated with game developers or publishers unless official collaboration is explicitly stated on a project page. All game titles, logos, characters, artwork, and trademarks belong to their respective copyright holders (including Bytten Studio, Raw Fury, ATLUS, SEGA, and others).',
   },
   'terms.s2Title': { uk: '2. Підтримка ліцензійних ігор (без піратства)', en: '2. Legitimate copies only (no piracy)' },
@@ -477,13 +477,13 @@ export const UI_DICT: Record<string, BiText> = {
   },
   'terms.s3Title': { uk: '3. Поширення «як є» (As Is)', en: '3. Provided "As Is"' },
   'terms.s3Body': {
-    uk: 'Усі локалізації спілки поширюються безкоштовно та надаються за принципом «як є», без будь-яких гарантій. Хоча ми ретельно тестуємо релізи на сумісність зі збереженнями та досягненнями, перед встановленням модифікацій рекомендуємо робити резервну копію збережень гри.',
-    en: 'All localizations are distributed for free and provided "as is", without warranty of any kind. While we test releases carefully for compatibility with saves and achievements, we recommend backing up your game saves before installing any mod.',
+    uk: 'Усі локалізації спілки безкоштовні й поширюються «як є», без жодних гарантій. Ми ретельно тестуємо релізи на сумісність зі збереженнями та досягненнями, але перед встановленням модів радимо зробити резервну копію збережень.',
+    en: 'All localizations are free and provided "as is", without warranty of any kind. We test releases carefully for save and achievement compatibility, though we still recommend backing up your saves before installing any mod.',
   },
   'terms.s4Title': { uk: '4. Добровільна підтримка (донати)', en: '4. Voluntary support (donations)' },
   'terms.s4Body': {
-    uk: 'Перекази через Donatello або Monobank є виключно добровільною підтримкою команди на технічні витрати та купівлю ігор для тестування. Донат не є оплатою товару, ліцензії чи передзамовленням і не гарантує конкретних термінів виходу перекладів.',
-    en: 'Contributions via Donatello or Monobank are strictly voluntary support for technical expenses and purchasing games for testing. Donations are not payment for a product, license, or pre-order, and do not guarantee specific release dates.',
+    uk: 'Перекази через Donatello чи Monobank - це добровільна підтримка команди на технічні витрати та купівлю ігор для тестування. Донат не є оплатою товару, ліцензії чи передзамовленням і не гарантує конкретних термінів виходу перекладів.',
+    en: 'Contributions via Donatello or Monobank are voluntary support for technical expenses and buying games for testing. Donations are not payment for a product, license, or pre-order, and do not guarantee specific release dates.',
   },
   'terms.s5Title': { uk: '5. Використання матеріалів перекладу', en: '5. Use of localization assets' },
   'terms.s5Body': {
@@ -508,8 +508,8 @@ export const UI_DICT: Record<string, BiText> = {
   'notFound.kicker': { uk: 'Помилка 404', en: 'Error 404' },
   'notFound.title': { uk: 'Сторінку не знайдено', en: 'Page not found' },
   'notFound.desc': {
-    uk: 'Можливо, адреса змінилася або в посиланні є одрук. Поверніться на головну або відкрийте список наших локалізацій.',
-    en: 'The address may have changed or the link contains a typo. Return to the home page or open the list of our localizations.',
+    uk: 'Можливо, адреса змінилася або в посиланні трапився одрук. Поверніться на головну чи перегляньте наші локалізації.',
+    en: 'The address may have changed or there is a typo in the link. Head back home or browse our localizations.',
   },
   'notFound.homeBtn': { uk: 'На головну', en: 'Back to home' },
   'notFound.projectsBtn': { uk: 'Усі проєкти', en: 'All projects' },

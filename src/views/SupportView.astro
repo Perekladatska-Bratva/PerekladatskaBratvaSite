@@ -148,8 +148,10 @@ const supportJsonLd = buildBreadcrumbList(siteUrl, base, [
 
   .support-card-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     margin-bottom: 14px;
   }
 
@@ -248,12 +250,7 @@ const supportJsonLd = buildBreadcrumbList(siteUrl, base, [
   .help-actions {
     display: flex;
     flex-wrap: wrap;
-    margin-bottom: -10px;
-  }
-
-  .help-actions .btn {
-    margin-right: 12px;
-    margin-bottom: 10px;
+    gap: 12px;
   }
 
   @media (max-width: 960px) {
@@ -276,7 +273,8 @@ const supportJsonLd = buildBreadcrumbList(siteUrl, base, [
       max-width: 180px;
     }
 
-    .help-actions .btn {
+    .help-actions .btn,
+    .support-actions .btn {
       width: 100%;
       margin-right: 0;
     }

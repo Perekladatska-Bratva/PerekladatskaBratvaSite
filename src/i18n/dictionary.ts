@@ -544,9 +544,9 @@ const PROJECT_EN: Record<
   'cassette-beasts': {
     genre: 'RPG, Adventure, Creature Collector',
     shortDescription:
-      'An open-world adventure RPG where you record monsters onto cassette tapes, transform into them in turn-based battles and fuse any two forms together.',
+      "Collect awesome monsters to use during turn-based battles in this open-world RPG, featuring an online multiplayer mode. Combine any two monster forms using Cassette Beasts' Fusion System to create unique and powerful new ones!",
     description:
-      'Stranded on the remote island of New Wirral, you record monsters onto retro cassette tapes, transform into them in turn-based battles, fuse any two forms together, and explore the island with your companions. Our Ukrainian localization covers over 11,300 lines of text including the Pier of the Unknown DLC and Steam achievements.',
+      "Welcome to New Wirral, a remote island inhabited by strange creatures you've only dreamed of, nightmares you hopefully haven't, and a cast of brave folks who use cassette tapes to transform for battle. To find a way home you'll need to explore every inch of the island, and record monsters to your trusty cassette tapes to gain their abilities!",
     videoTitle: 'Ukrainian localization showcase for Cassette Beasts',
     linkLabels: {
       'Репозиторій GitHub': 'GitHub Repository',
@@ -620,16 +620,16 @@ const PROJECT_EN: Record<
   'persona-3-reload': {
     genre: 'JRPG, Social Simulation',
     shortDescription:
-      'A modern remake of the iconic JRPG about high school students living normal lives by day and exploring the Tartarus tower during the hidden Dark Hour.',
+      'Dive into the Dark Hour and awaken the depths of your heart. Persona 3 Reload is a captivating reimagining of the genre-defining RPG, reborn for the modern era with cutting-edge graphics and gameplay.',
     description:
-      'A transfer student awakens the power of Persona and joins the Specialized Extracurricular Execution Squad (SEES). Between classes, friendships and city life lies the hidden Dark Hour, when school transforms into the labyrinth of Tartarus filled with dangerous Shadows. It combines a story-driven campaign, social links, and turn-based combat in a full visual remake.',
+      'Step into the shoes of a transfer student thrust into an unexpected fate when entering the hour "hidden" between one day and the next. Awaken an incredible power and chase the mysteries of the Dark Hour, fight for your friends, and leave a mark on their memories forever.',
   },
   'catherine-classic': {
     genre: 'Puzzle, Adventure, Psychological Thriller',
     shortDescription:
-      'A psychological thriller and puzzle game by Atlus about love, commitment and nightmares turned into collapsing block towers.',
+      'Catherine: a tale of love, betrayal, and the terror of commitment. Experience the mature action-adventure-puzzle game unlike any other from the makers of the Persona series, now enhanced for PC in all its Classic glory. Is love over? Climb to the top or die trying.',
     description:
-      'Vincent Brooks is caught between his long-time girlfriend Katherine, who is ready for marriage, and a mysterious woman with the same name. Every night his fears take the form of a deadly puzzle: to survive until morning, he must climb to the top of a constantly collapsing tower of blocks.',
+      'Catherine: a tale of love, betrayal, and the terror of commitment. Experience the mature action-adventure-puzzle game unlike any other from the makers of the Persona series, now enhanced for PC in all its Classic glory. Is love over? Climb to the top or die trying.',
   },
 };
 
